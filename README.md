@@ -8,6 +8,12 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 This repository holds the paper, its LaTeX sources, and the programs and stored outputs behind every numerical statement in it. The paper is [`spectral_limit_circle.pdf`](spectral_limit_circle.pdf), 79 pages, version of 22 October 2026 (release v1.1). Release v1.0 holds the first version, 68 pages; v1.1 is set in 12 pt, adds Section 14 on how the work began and how AI tools were used, and Appendix C on how the results were reached.
 
+**Changes on `main` since v1.1.1 (December 2026).** These have no tag, release or DOI yet, and are not in the archived v1.1.1.
+
+- Table 3 now uses the full stored data for the chain D1 at t = π/2. Its row reaches N ≈ 112 with |r| = 3.43·10⁻⁴ (before: N ≈ 56, 7.12·10⁻⁴). `outputs/` and `scripts/truncation_run.py` are updated to match.
+- The abstract says that the diagonal must be small for the limit-circle case.
+- Small corrections in Sections 4 and 11 and in Appendix B. No theorem changed.
+
 ## What the paper proves
 
 The paper gives explicit high-energy eigenvalue laws for every self-adjoint extension H_t of a zero-diagonal Jacobi matrix with links a_n = c n^α(1 + (κ + κ′(−1)^n)/n + O(n^{−1−δ})), α > 1, in the limit-circle range 2|κ′| < α − 1.

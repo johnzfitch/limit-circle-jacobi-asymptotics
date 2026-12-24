@@ -60,9 +60,9 @@ $256$-section. The counts were run on a GPU (NVIDIA RTX 4090) with one spectral 
 float64. On a bounded workload ($n=2\cdot10^6$ sites, $64$ spectral parameters, chain B3, including
 transfers and synchronisation) the GPU kernel took $0.54$\,s against $10.3$\,s for the vectorised CPU
 loop, with identical counts (\texttt{gpu\_probe.py}), and the eigenvalues of a truncation of size $\approx800$ agree with a $40$-digit bisection in
-mpmath (\texttt{validate\_sturm.py}). The maximal truncation size was reduced from $2^{26}$ to $2^{24}$ and
-then $2^{22}$ sites for the chains with slowly decaying tails, which lowers the largest level reached for
-them (last column of \Cref{tab:numerics}). The chain parameters are in \texttt{chains.py}; the table and
+mpmath (\texttt{validate\_sturm.py}). The truncations have $2m+1$ or $2m+2$ sites. The largest $m$ is
+$2^{26}$ for D1 at $t=\pi/2$ and at most $2^{22}$ for all other cases, which limits the largest level
+reached for the chains with slowly decaying tails (last column of \Cref{tab:numerics}). The chain parameters are in \texttt{chains.py}; the table and
 \Cref{fig:laws} are produced from the stored truncation data by \texttt{make\_table.py} and
 \texttt{fig\_laws.py}, without computing new eigenvalues. The exact checks of the previous subsection are
 small CPU computations.
@@ -73,7 +73,9 @@ The \LaTeX\ sources of this paper, all programs named above (folder \texttt{scri
 outputs (folder \texttt{outputs}, including the per-eigenvalue truncation data behind
 \Cref{tab:numerics} and \Cref{fig:laws}) are published in the repository
 \href{https://github.com/johnzfitch/limit-circle-jacobi-asymptotics}{\texttt{github.com/johnzfitch/limit-circle-jacobi-asymptotics}},
-release tag \texttt{v1.1}. The file \texttt{SHA256SUMS.txt} in the release lists a SHA-256 checksum for
+release tag \texttt{v1.1}. (The table file in that release stops at $N_\lambda\approx56$ in the row D1,
+$t=\pi/2$. \Cref{tab:numerics} is built from the full stored data for this case, which are in the
+release and reach $N_\lambda\approx112$.) The file \texttt{SHA256SUMS.txt} in the release lists a SHA-256 checksum for
 every file. From the repository root, with Python~3, mpmath and SymPy, the cross-checks are reproduced by
 \begin{quote}\small\ttfamily
 python scripts/exact\_checks.py\\

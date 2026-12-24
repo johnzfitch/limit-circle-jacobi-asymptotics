@@ -23,7 +23,7 @@ from scipy.optimize import brentq
 
 HERE = os.path.dirname(__file__)
 OUT = os.path.join(HERE, "..", "outputs")
-NCAP = 2 ** 22                    # largest truncation size used (B3, SQ6m1, D1 at t = 0 used 2**26, D1 at t = pi/2 used 2**24; slow-tail cases took over an hour each on the shared GPU)
+NCAP = 2 ** 22                    # largest truncation size used (B3, SQ6m1 and D1 at t = 0 and t = pi/2 used 2**26; slow-tail cases took over an hour each on the shared GPU)
 N_GRID = [10, 14, 20, 28, 40, 56, 80, 113, 160, 226, 320]
 
 

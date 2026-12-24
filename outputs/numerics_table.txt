@@ -115,13 +115,15 @@
    N =    14.833   r = -1.231e-02   N*r = -0.18257   size spread 3.1e-09
    N =    19.551   r = -8.627e-03   N*r = -0.16867   size spread 5.9e-09
    N =    27.414   r = -5.563e-03   N*r = -0.15251   size spread 1.3e-08
-== D1  t = 1.570796  (dimer, alpha = 3.5, kappa = 0.2, kappa' = 0.45), sizes [4194304, 8388608, 16777216], offset 1.2880529880
-   N =    10.125   r = +4.482e-03   N*r = +0.04538   size spread 1.5e-10
-   N =    14.841   r = +2.927e-03   N*r = +0.04344   size spread 3.5e-10
-   N =    19.557   r = +2.166e-03   N*r = +0.04236   size spread 6.5e-10
-   N =    27.417   r = +1.506e-03   N*r = +0.04129   size spread 1.4e-09
-   N =    39.994   r = +1.008e-03   N*r = +0.04033   size spread 3.2e-09
-   N =    55.716   r = +7.116e-04   N*r = +0.03965   size spread 6.7e-09
+== D1  t = 1.570796  (dimer, alpha = 3.5, kappa = 0.2, kappa' = 0.45), sizes [16777216, 33554432, 67108864], offset 1.2880529880
+   N =    10.125   r = +4.482e-03   N*r = +0.04538   size spread 1.6e-11
+   N =    14.841   r = +2.927e-03   N*r = +0.04344   size spread 3.8e-11
+   N =    19.557   r = +2.166e-03   N*r = +0.04236   size spread 7.0e-11
+   N =    27.417   r = +1.506e-03   N*r = +0.04129   size spread 1.5e-10
+   N =    39.994   r = +1.008e-03   N*r = +0.04033   size spread 3.5e-10
+   N =    55.716   r = +7.116e-04   N*r = +0.03965   size spread 7.3e-10
+   N =    80.871   r = +4.824e-04   N*r = +0.03901   size spread 1.7e-09
+   N =   112.314   r = +3.432e-04   N*r = +0.03854   size spread 3.5e-09
 == D2  t = 0.000000  (dimer, alpha = 2.75, kappa = -0.3, kappa' = -0.25), sizes [1048576, 2097152, 4194304], offset -0.2243994753
    N =     9.917   r = +4.630e-03   N*r = +0.04592   size spread 1.6e-07
    N =    14.244   r = +3.303e-03   N*r = +0.04705   size spread 3.3e-07
