@@ -1,5 +1,14 @@
 \section{Dimerised links: a Bessel far field}\label{sec:dimer}
 
+On a balanced chain every extension $H_t$ has its own eigenvalue law, with offset $t$. On a
+dimerised chain there are only two laws. One of the extensions $H_0$ and $H_{\pi/2}$ keeps a law of
+its own, and all other extensions follow the law of the other one. For example, take the chain D1 of
+\Cref{sec:numerics}, with $\alpha=3.5$ and $\kappa'=0.45$. There the offset of $H_0$ is
+$\theta_0=0.09\pi$ instead of $0$. The offset of $H_{\pi/2}$ is $\frac\pi2-\theta_0=0.41\pi$ instead
+of $\frac\pi2$, and every other extension has the offset $0.41\pi$ as well (\Cref{fig:laws}). The
+reason is that the far part of a dimerised chain is a Bessel problem. This section derives the
+Bessel problem and reads off the laws.
+
 Throughout this section $b\equiv0$ except in \Cref{thm:dimerdiag}, the links satisfy
 \Cref{hyp:D} with $2|\kappa'|<\alpha-1$, and
 \[
@@ -11,11 +20,14 @@ Throughout this section $b\equiv0$ except in \Cref{thm:dimerdiag}, the links sat
 \paragraph{Two solutions that decay at different rates.} In a balanced chain the two
 solutions at $\lambda=0$ have the same size at infinity. In a dimerised chain they do not:
 by \Cref{prop:zero}, $P_{2m}^2\asymp N_m^{-\alpha-2\kappa'}$ and $R_{2m+1}^2\asymp N_m^{-\alpha+2\kappa'}$.
-Both are square-summable, which is the limit-circle property, but for $\kappa'>0$ the
+For $\alpha=2$ and $\kappa'=\frac14$ these are $N_m^{-2.5}$ and $N_m^{-1.5}$.
+Both are square-summable, which is the limit-circle property. But for $\kappa'>0$ the
 solution $P$ has the smaller block envelope, and for $\kappa'<0$ the solution $R$ does. We call it
 \emph{the solution of smaller block-envelope size}. The boundary condition it defines will turn out
 to be distinguished, and every other self-adjoint boundary condition contains some of the larger
-solution. The mechanism is a Bessel problem: the far field of the chain is a first-order Bessel system
+solution.
+
+The mechanism is a Bessel problem. The far field of the chain is a first-order Bessel system
 of order $\nu$, and the end $N=\infty$ sits at its regular singular point $\tau=0$
 (\Cref{sec:bessel-derivation}). After one component is eliminated the system becomes the scalar
 operator
@@ -24,13 +36,13 @@ operator
 \]
 whose solutions near the end behave like $\tau^{1/2+\nu}$ and $\tau^{1/2-\nu}$. Sizes are not preserved
 by that elimination: the principal branch $\sqrt\tau J_\nu(\tau)$ of the scalar operator corresponds
-to the second coordinate axis, that is to $R$, for both signs of $\kappa'$. The scalar picture explains
-the order $\nu$ and the phases; which extension is distinguished is decided by the amplitude ratio of
-the two coordinates at the end, computed in \eqref{eq:Q}.
+to the second coordinate axis, that is to $R$, for both signs of $\kappa'$. So the scalar picture
+explains the order $\nu$ and the phases. Which extension is distinguished is decided by the amplitude
+ratio of the two coordinates at the end, computed in \eqref{eq:Q}.
 
-\paragraph{Two laws.} At high energy this distinction decides the eigenvalues. Up to the
+\paragraph{Two laws.} At high energy this difference in size decides the eigenvalues. Up to the
 place where the far field begins, the solution of energy $\lambda$ oscillates with equal
-amplitude in the frame of \Cref{sec:blocks}; beyond it the solution freezes into a fixed
+amplitude in the frame of \Cref{sec:blocks}. Beyond it the solution freezes into a fixed
 combination of the two solutions at $\lambda=0$. In a dimerised chain that place is the
 site $N_{\rm dec}\asymp N_\lambda^{\alpha/(\alpha-1)}$ found below, and there the ratio of the
 sizes of $\Rt$ and $\Pt$ is $N_{\rm dec}^{2\kappa'}$. So a solution of balanced size at
@@ -38,18 +50,20 @@ $N_{\rm dec}$ reaches infinity with coordinates whose ratio is of order
 \[
   \frac{\beta_\infty}{\alpha_\infty}\asymp N_{\rm dec}^{-2\kappa'}\asymp\lambda^{-2\kappa'/(\alpha-1)},
 \]
-times an oscillating factor of size one. For $\kappa'>0$ this tends to $0$. The boundary
-condition $\tan t=\beta_\infty/\alpha_\infty$ of $H_t$ (\Cref{thm:count}(iv)) can then be met
+times an oscillating factor of size one.
+
+Take $\kappa'>0$. Then this ratio tends to $0$. The boundary
+condition of $H_t$ is $\tan t=\beta_\infty/\alpha_\infty$ (\Cref{thm:count}(iv)). It can then be met
 only near a zero of $\alpha_\infty$, whatever $t\ne0$ is, and all these extensions share the
 law of $H_{\pi/2}$. The exception is $t=0$, the extension defined by $\Pt$, the solution of smaller
-block-envelope size: it has its own law, given by the zeros of $\beta_\infty$. For $\kappa'<0$
+block-envelope size. It has its own law, given by the zeros of $\beta_\infty$. For $\kappa'<0$
 the roles of $\Pt$ and $\Rt$, and of $H_0$ and $H_{\pi/2}$, are exchanged. In the balanced
-case $\kappa'=0$, $\nu=\frac12$, the two solutions have the same size at infinity, the
-coordinates stay of comparable size, neither solution is distinguished, and every $t$ has its
+case $\kappa'=0$, $\nu=\frac12$, the two solutions have the same size at infinity and the
+coordinates stay of comparable size. Then neither solution is distinguished, and every $t$ has its
 own law (\Cref{cor:balanced}).
 
-\paragraph{Where the offsets come from.} The Bessel functions $J_{\pm\nu}(\tau)$ oscillate
-like $\cos(\tau\mp\frac{\nu\pi}2-\frac\pi4)$ for large $\tau$. Matching the near-field phase
+\paragraph{Where the offsets come from.} For large $\tau$ the Bessel functions $J_{\pm\nu}(\tau)$
+oscillate like $\cos(\tau\mp\frac{\nu\pi}2-\frac\pi4)$. Matching the near-field phase
 $\Phi$ to these two phases moves the offsets of $H_0$ and $H_{\pi/2}$ from the balanced values
 $0$ and $\frac\pi2$ to
 \[
@@ -60,7 +74,7 @@ $0$ and $\frac\pi2$ to
 \paragraph{Where the far field begins.} On the oscillatory side a block rotates by
 $\varphi_m\approx\mu_m\approx2\Lambda N_m^{-\alpha}$, while the frame drifts by
 $|\varepsilon_m|\approx2|\kappa'|/N_m$. The adiabatic normal form needs the rotation to dominate
-the drift, and their ratio is
+the drift. Their ratio is
 \[
   \frac{\varphi_m}{|\varepsilon_m|}\approx\frac{\Lambda N_m^{1-\alpha}}{|\kappa'|}=\frac{\alpha-1}{|\kappa'|}\,\tau(N_m),
   \qquad\tau(N):=\frac{\Lambda N^{1-\alpha}}{\alpha-1}.
@@ -71,7 +85,9 @@ The crossover is where $\tau$ is of order one, that is on the scale
 \[
   N_{\rm dec}:=\Bigl(\frac{\Lambda}{\alpha-1}\Bigr)^{1/(\alpha-1)}\asymp N_\lambda^{\alpha/(\alpha-1)}
 \]
-(\Cref{fig:budget}). The two descriptions overlap on a range of $N$, and we match them there.
+(\Cref{fig:budget}). In the figure, where $\alpha=2$, $N_\lambda=100$ and $\kappa'=\frac14$, this is
+$N_{\rm dec}=10^4$, and the rotation falls below the drift at $N=4\cdot10^4$, where $\tau=\frac14$.
+The two descriptions overlap on a range of $N$, and we match them there.
 
 The rest of the section makes this picture precise. We derive the Bessel system from the
 block product (\Cref{sec:bessel-derivation}), match it to the near field
@@ -90,7 +106,7 @@ $D_m=D(N_m)(1+O(N_m^{-\delta}))$ with
   D(N):=\operatorname{diag}(N^{\kappa'},N^{-\kappa'}).
 \]
 Since $D(N)$ is unbounded, the comparison has to be made in the weighted coordinates
-$D(N_m)^{-1}(\cdot)D(N_m)$: there $X:=D(N_m)^{-1}D_m=I+O(N_m^{-\delta})$ is diagonal and $T_1-I=O(\mu_m)$,
+$D(N_m)^{-1}(\cdot)D(N_m)$. There $X:=D(N_m)^{-1}D_m=I+O(N_m^{-\delta})$ is diagonal and $T_1-I=O(\mu_m)$,
 so $X T_1X^{-1}=T_1+O(\mu_mN_m^{-\delta})$ and
 \[
   D(N_m)^{-1}\bigl[T_m-I-\mu_m\,D(N_m)\Jr D(N_m)^{-1}\bigr]D(N_m)=O(\mu_m^2+\mu_mN_m^{-\delta}),
@@ -127,7 +143,7 @@ $(w_1,w_2):=(N_{\rm dec}^{-\kappa'}v_1,N_{\rm dec}^{\kappa'}v_2)$, the system is
   \qquad\text{so}\qquad
   w_1''+\frac{1-2\nu}{\tau}\,w_1'+w_1=0 .
 \]
-This is Bessel's equation in Lommel's form, solved by $w_1=\tau^\nu J_{\pm\nu}(\tau)$; with
+This is Bessel's equation in Lommel's form, solved by $w_1=\tau^\nu J_{\pm\nu}(\tau)$. With
 $u:=\tau^{1/2-\nu}w_1$ it becomes $-u''+(\nu^2-\frac14)\tau^{-2}u=u$, the operator of the
 guiding picture with energy $1$. The order is the exponent of the drift measured in the
 time of the rotation: the frame weight $N^{2\kappa'}$ becomes $\tau^{2\nu-1}$, and
@@ -162,9 +178,9 @@ We use four facts about them.
   two solutions at $\lambda=0$.
 \item[(B4)] $|\hat y_\pm(N)|\le C\max(1,\tau^{-|\nu-1/2|})$.
 \end{enumerate}
-The ratio of the two limits in (B3) is the amplitude ratio of the guiding picture: the factor by
-which the far field multiplies the second coordinate at infinity relative to the first. It carries
-the whole dichotomy between the extensions,
+The ratio of the two limits in (B3) is the amplitude ratio of the guiding picture. It is the factor by
+which the far field multiplies the second coordinate at infinity relative to the first, and the
+split of the extensions into two groups comes from this ratio alone:
 \begin{equation}\label{eq:Q}
   Q(\lambda):=\frac{d_2}{d_1}=2^{1-2\nu}\frac{\Gamma(1-\nu)}{\Gamma(\nu)}\,N_{\rm dec}^{-2\kappa'}
   =\Bigl(\frac{2(\alpha-1)}{\Lambda}\Bigr)^{1-2\nu}\frac{\Gamma(1-\nu)}{\Gamma(\nu)}
@@ -175,8 +191,8 @@ the whole dichotomy between the extensions,
 
 The model \eqref{eq:bessel-system} is exact up to errors of relative size $\mu_m$ and
 $N_m^{-\delta}$, and its solutions are bounded in the balanced frame except for the factor in
-(B4) where $\tau\le1$. A Gronwall argument in the basis $Y$ therefore follows the chain from a
-block $M$ in the overlap to infinity; its proof is in \Cref{app:routine}.
+(B4) where $\tau\le1$. So a Gronwall argument in the basis $Y$ follows the chain from a
+block $M$ in the overlap to infinity. Its proof is in \Cref{app:routine}.
 
 \begin{proposition}{Far field}{farfield}
 Let $M=M(\lambda)$ satisfy $N_M^{2\alpha-1}/N_\lambda^{2\alpha}\to\infty$ and
@@ -379,18 +395,20 @@ and $\Gamma(m+a)/\Gamma(m+b)\sim m^{a-b}$. Balanced rates are
 those with $\esum-\dsum=p^2/2$; this is the only case covered by \Cref{cor:balanced}.
 
 \paragraph{Symmetric extensions and N-extremal solutions.} The Stieltjes problem in the variable
-$x=\lambda^2$ has its own one-parameter family of N-extremal solutions, and only two of them are images
-of extensions $H_t$: for $b\equiv0$, $\Sigma_3H_t\Sigma_3=-H_{\pi-t}$ with $\Sigma_3=\operatorname{diag}((-1)^k)$,
-so only $H_0$ and $H_{\pi/2}$ have spectral measures symmetric under $\lambda\mapsto-\lambda$, and their
+$x=\lambda^2$ has its own one-parameter family of N-extremal solutions. Only two of them are images
+of extensions $H_t$. Indeed, for $b\equiv0$, $\Sigma_3H_t\Sigma_3=-H_{\pi-t}$ with $\Sigma_3=\operatorname{diag}((-1)^k)$.
+So only $H_0$ and $H_{\pi/2}$ have spectral measures symmetric under $\lambda\mapsto-\lambda$, and their
 images are the Krein solution $\mu_K$ and the Friedrichs solution $\mu_F$. The other N-extremal
 solutions of the Stieltjes problem are not images of the $H_t$ with $t\ne0,\frac\pi2$. In Valent's
 modified parametrisation \cite[eq.~(54)]{Valent2006} they are the zeros of $\mu(B-D/\alpha_V)-D$ with a
-real constant $\mu$, which in the coordinates of \Cref{thm:count} reads $\tan\psi(\lambda)=\mu'/\lambda$: the
-boundary angle tends to $0$ like $1/\lambda$ instead of being fixed. That is why part (c) below gives
+real constant $\mu$. In the coordinates of \Cref{thm:count} this reads $\tan\psi(\lambda)=\mu'/\lambda$: the
+boundary angle tends to $0$ like $1/\lambda$ instead of being fixed.
+
+That is why part (c) below gives
 the Krein law for every admissible $\nu$, while \Cref{cor:dimer}(ii) gives the law of $H_{\pi/2}$, the
-Friedrichs law, for the generic $H_t$ when $\kappa'>0$. There is no contradiction: the equation of part
+Friedrichs law, for the generic $H_t$ when $\kappa'>0$. There is no contradiction. The equation of part
 (c) reads $Q(\lambda)q(\vartheta)=\mu'/\lambda$, and $\lambda Q(\lambda)\asymp\lambda^{2\nu}\to\infty$ for both signs
-of $\kappa'$, so its right side is small compared with $Q$ and the solutions sit near the zeros of the
+of $\kappa'$. So its right side is small compared with $Q$, and the solutions sit near the zeros of the
 numerator, the Krein side.
 
 \begin{corollary}\label{cor:bd}
@@ -424,7 +442,7 @@ $j\pi+\theta_0+\kappa\pi/p=\pi\bigl(j+\frac{\dsum+\esum}{2p^2}-\frac\nu2\bigr)$.
 (a) and (b). For (c), the entries $D(\lambda^2)$ and $\lambda\beta_\infty(\lambda)$ are even entire functions
 of order $<1$ in $\lambda$; both vanish to second order at $\lambda=0$ (the eigenvalue $0$ of $H_0$ is simple
 and is a simple zero of $D$ in $x$) and otherwise have the same simple zeros, hence they are
-proportional; likewise $B-D/\alpha_V$ (Valent's modified entry, $\alpha_V$ his parameter) and
+proportional; likewise $B-D/\alpha_V$ (Valent's modified entry, with Valent's parameter $\alpha_V$) and
 $\alpha_\infty$, which do not vanish at $0$. In Valent's modified
 parametrisation \cite[eq.~(54)]{Valent2006} the other N-extremal spectra are the
 zeros of $\mu(B-D/\alpha_V)-D$, that is $\tan\psi=\mu'/\lambda$. By \Cref{thm:dimer} this reads
@@ -437,7 +455,7 @@ $\Phi\equiv\theta_0$.
 rates ($\nu=\frac12$, $(\dsum+\esum)/(2p^2)=\frac14$) it is \Cref{ex:bv}. For Valent's cubic rates
 $\lambda_n=(3n+1)(3n+2)^2$, $\mu_n=(3n)^2(3n+1)$ \cite[Prop.~1]{Valent1999} it gives the offsets
 $\frac16$ (Krein) and $\frac12$ (Friedrichs), which are the zeros of
-$\sigma_2(\theta_3(1)z^{1/3})$ and $\sigma_0(\theta_3(1)z^{1/3})$ in his closed form. For the
+$\sigma_2(\theta_3(1)z^{1/3})$ and $\sigma_0(\theta_3(1)z^{1/3})$ in Valent's closed form. For the
 cubic families P1 and P2 of Gilewicz, Leopold, Ruffing and Valent \cite{GLRV2006}
 ($\nu=\frac23$ and $\frac13$) it gives the Krein offsets $c+\frac56$ (P1, with the first index
 shifted by one) and $c+\frac16$ (P2), and the Friedrichs offset $c+\frac12$ for both. That the

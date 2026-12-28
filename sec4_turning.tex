@@ -1,11 +1,17 @@
 \section{The turning point and the missing quarter-period}\label{sec:turning}
 
-This section follows the frame angle $\chi_m$ from site $0$ to a block $M$ well inside the
-oscillatory region and shows that it equals the discrete Bohr--Sommerfeld sum up to $M$,
-plus a drift, with no quarter-period (\Cref{prop:nearfield}). We first explain the
-result as a budget of phase, region by region, and then prove the three entries of the
-budget. The argument is the same for balanced and dimerised links, so we treat them
-together under the following hypothesis.
+At energy $\lambda$ the chain has three parts. Well below the turning point, where $2A_m<\lambda$,
+the regular solution grows and keeps its sign. Well beyond it, where $2A_m>\lambda$, it oscillates.
+In between, in a window around the turning point
+$2A_m=\lambda$, it passes from one to the other in the way the Airy function $\Ai$ does. This is the
+solution of $y''=xy$ that decays as $x\to+\infty$ and oscillates for $x<0$.
+
+This section follows the frame angle $\chi_m$ through the
+three parts, from site $0$ to a block $M$ well inside the oscillatory region. It shows that $\chi_M$
+equals the discrete Bohr--Sommerfeld sum up to $M$, plus a drift, with no quarter-period
+(\Cref{prop:nearfield}). We first go through the result as a budget of phase, region by region, and
+then prove the three entries of the budget. The argument is the same for balanced and dimerised
+links, so we treat them together under the following hypothesis.
 
 \begin{hypothesis}\label{hyp:Hk}
 $a_n=c\,n^\alpha\bigl(1+\kappa'(-1)^n/n+r_n\bigr)$ with $r$ as in \Cref{hyp:H} and
@@ -21,44 +27,50 @@ so that $\log A_{m+1}-\log A_m=\bar\ell_m+\Delta\hat e_m$ with $|\Delta\hat e_m|
 
 \subsection{The phase budget}
 
-Measure the distance from the turning point on the Airy scale
+We measure the distance from the turning point on the Airy scale
 \begin{equation}\label{eq:ell}
   \ell:=\bigl(N_\lambda/(16\alpha)\bigr)^{1/3},\qquad x_m:=4\ell^2(\mu_m-2)=-4\ell^2u_m .
 \end{equation}
 Then $x_m>0$ on the \emph{hyperbolic} side, where $2A_m<\lambda$, and $x_m<0$ on the
-\emph{oscillatory} side. Near the turning point $x_m$ decreases by $\ell^{-1}(1+o(1))$ per
-block (\Cref{lem:airycoords}), so it is the variable in which the turning point has a fixed
-shape, and the window $|x_m|<K$ is about $2K\ell$ blocks, that is $O(N_\lambda^{1/3})$ sites,
-wide. Fix $K\ge1$, let $m_L$ be the largest block with $x_m\ge K$ and $m_R$ the least
+\emph{oscillatory} side. The names describe the block matrix $T_1(\mu_m)$ of \Cref{blem:block},
+whose trace is $2-\mu_m^2$. For $\mu_m<2$ it is a rotation in a suitable frame. For $\mu_m>2$ it has
+two real eigenvalues, and such a matrix is called hyperbolic. Near the turning point $x_m$ decreases by $\ell^{-1}(1+o(1))$ per
+block (\Cref{lem:airycoords}). So in the variable $x$ the turning point has a fixed
+shape, and the window $|x_m|<K$ is about $2K\ell$ blocks wide, that is $O(N_\lambda^{1/3})$ sites.
+Fix $K\ge1$, let $m_L$ be the largest block with $x_m\ge K$ and $m_R$ the least
 with $x_m\le-K$. The blocks then fall into the regions sketched in \Cref{fig:budget}, and
-each contributes a definite amount to $\chi$.
+each contributes a definite amount to $\chi$. The figure is drawn for $\alpha=2$ and
+$N_\lambda=100$. There $\ell\approx1.46$, and the window is the narrow band around $N_\lambda$,
+drawn from site $88$ to site $112$.
 
 \emph{Below the turning point each block contributes $\pi$.} For $m\le m_L$ the regular
 solution has no sign change: it is positive and increasing (\Cref{lem:hyperbolic}). The
 reference solutions $\Pt_{2m}$ and $\Rt_{2m+1}$, on the other hand, change sign from each
-block to the next, by \eqref{eq:PR}. In the coordinates of \Cref{thm:count}, which expand
-$p$ in $\Pt$ and $\Rt$, the phase therefore advances by $\pi$ per block in the following sense: after
+block to the next, by \eqref{eq:PR}. The coordinates of \Cref{thm:count} expand
+$p$ in $\Pt$ and $\Rt$, so both coordinates change sign from each block to the next. In this sense
+the phase advances by $\pi$ per block: after
 $m$ blocks the lifted angle $\psi_{2m-1}$ lies in the open quarter $(m\pi-\pi/2,m\pi)$. The increment of a
-single block is not exactly $\pi$; only the quarter is fixed, and after the hyperbolic region
+single block is not exactly $\pi$; only the quarter is fixed. After the hyperbolic region
 $\psi_{2m_L-1}$ lies in $(m_L\pi-\pi/2,m_L\pi)$. Since
 $\varphi_m=\pi$ there too, the hyperbolic region contributes exactly its terms $m_L\pi$ of
 the sum $S$, up to a position inside one quarter that the window decides.
 
-\emph{The Airy window contributes $\Omega(K)-\pi/4$.} Across the window the block is a small
-perturbation of $T_1(2)=-I+\mathcal N$, where $\mathcal N$ is nilpotent with kernel
-$e_-=(1,-1)/\sqrt2$, and each block acts on the pair (amplitude, slope) as an Euler step
+\emph{The Airy window contributes $\Omega(K)-\pi/4$.} At the turning point $\mu=2$ and the block
+is $T_1(2)=-I+\mathcal N$, where $\mathcal N$ is nilpotent with kernel
+$e_-=(1,-1)/\sqrt2$. Across the window the block is a small perturbation of this matrix. Once the
+sign $(-1)^m$ is taken out, each block acts on the pair (amplitude, slope) as an Euler step
 of length $\ell^{-1}$ for the Airy equation $y''=xy$ (\Cref{lem:airycoords}). The amplitude
-$y$ is the component along $e_-$. The regular
-solution enters the window as the recessive solution $\Ai$, because it was increasing,
-and leaves it at $x=-K$ with the Airy phase
+$y$ is the component along $e_-$. The regular solution was increasing, so it enters the window as
+the recessive solution $\Ai$, the one that decays as $x\to+\infty$. It
+leaves the window at $x=-K$ with the Airy phase
 $\Omega(K)=\arg\bigl(\Ai(-K)-i\Ai'(-K)/\sqrt K\bigr)$, measured from the direction $e_-$.
 That direction has angle $-\pi/4$, so (\Cref{blem:window})
 \[
   \chi_{m_R}-m_R\pi\ \longrightarrow\ \Omega(K)-\frac\pi4 .
 \]
 In the same window the sum $S$ falls short of $\pi$ per block by
-$T_K:=\sum_{m_L<m<m_R}(\pi-\varphi_m)\to\frac23K^{3/2}$ (\Cref{lem:turningsum}), which is the
-classical action across the window. Hence
+$T_K:=\sum_{m_L<m<m_R}(\pi-\varphi_m)\to\frac23K^{3/2}$ (\Cref{lem:turningsum}). This limit is the
+classical action across the window, the integral of $\sqrt\zeta$ from $0$ to $K$. Hence
 \begin{equation}\label{eq:budget-window}
   \chi_{m_R}-\sum_{m<m_R}\varphi_m\ \longrightarrow\ \Omega(K)-\frac\pi4+\frac23K^{3/2}
   =O(K^{-3/2}),
@@ -66,25 +78,29 @@ classical action across the window. Hence
 because $\Omega(K)=\frac\pi4-\frac23K^{3/2}+O(K^{-3/2})$ (\Cref{lem:airyphase}). The action
 $\frac23K^{3/2}$ is already in $S$, and what is left over is $\frac\pi4-\frac\pi4$.
 
-\emph{The two quarter-periods.} The $+\frac\pi4$ in $\Omega$ is the Maslov phase of the
-turning point, the $-\frac\pi4$ in $\Ai(-\zeta)\sim\pi^{-1/2}\zeta^{-1/4}\cos(\frac23\zeta^{3/2}-\frac\pi4)$.
+\emph{The two quarter-periods.} The $+\frac\pi4$ in $\Omega$ comes from the turning point. It is
+the $-\frac\pi4$ in $\Ai(-\zeta)\sim\pi^{-1/2}\zeta^{-1/4}\cos(\frac23\zeta^{3/2}-\frac\pi4)$, and it
+is called the Maslov phase of the turning point.
+
 The $-\frac\pi4$ is set by the limit-circle end. At the turning point $\lambda=2a$ the
 local solution of $a u_{k-1}+au_{k+1}=\lambda u_k$ is the band-edge wave $u_k=\mathrm{const}$,
 which takes equal values on the two sites of a block. The coordinates of
 \Cref{thm:count} measure a solution against $\Pt$ and $\Rt$, which live on alternate
 sites. The block frame $E_m=D_m\Et(\mu_m)$ first rescales them by $D_m$ to equal amplitude
-on block $m$, and in that scaling a vector with equal values on the two sites has angle
+on block $m$. In that scaling a vector with equal values on the two sites has angle
 $-\frac\pi4$ modulo $\pi$: it is the direction $e_-$. For balanced links the frames tend to
-the identity as $m\to\infty$, and $D_m\to I$ precisely because $\Pt$ and $\Rt$ were normalised by $\vp$ to have
+the identity as $m\to\infty$, and $D_m\to I$ because $\Pt$ and $\Rt$ were normalised by $\vp$ to have
 equal amplitude at infinity (\Cref{prop:zero}(c)). So the $-\frac\pi4$ measured at the
 turning point is the $-\frac\pi4$ read at the limit-circle end, in the coordinates in which
-the boundary condition of $H_t$ is imposed. It is the band-edge direction in the staggered
-equal-amplitude coordinates, not an independent Maslov index of the end: the absence of an extra
+the boundary condition of $H_t$ is imposed.
+
+This $-\frac\pi4$ is the band-edge direction in the staggered
+equal-amplitude coordinates. It is not an independent Maslov index of the end. The absence of an extra
 constant is relative to this normalisation, which is fixed once by the data at $\lambda=0$. A change of
 the boundary coordinates changes the angle of a given extension and its offset together, without
 changing any spectrum. (For dimerised links $D_m$ keeps drifting
 like $\operatorname{diag}(N_m^{\kappa'},N_m^{-\kappa'})$, and \Cref{sec:dimer} follows that drift
-to the end.) The cancellation takes place in $\psi$, before an extension is chosen, which is why every
+to the end.) The cancellation takes place in $\psi$, before an extension is chosen. That is why every
 extension obeys a law $j\pi+t$ and none obeys $(j+\frac14)\pi+t$.
 
 \emph{Beyond the window each block adds $\varphi_m$ and a drift.} On the oscillatory side
@@ -93,7 +109,7 @@ $\varphi_m$ and the frame drift $\bar\varepsilon_m\tan(\varphi_m/2)$ with
 $\bar\varepsilon_m=-2\kappa'/N_m$, and the drifts add up to $-\kappa'\pi/(2\alpha)$. This is
 $0$ for balanced links.
 
-Adding the entries gives the near-field law
+Adding the entries gives the law of the \emph{near field}, the part of the chain up to block $M$:
 \begin{equation}\label{eq:budget}
 \begin{aligned}
   \chi_M&=\underbrace{m_L\pi}_{\text{hyperbolic}}
@@ -148,11 +164,12 @@ the far field beyond $M$ is the subject of \Cref{sec:dimer}.
 \end{schemfigure}
 \esfiglabel{fig:budget}%
 \schemcap{FIG.\ \theesfig}{The phase budget along the chain, drawn for $\alpha=2$, $N_\lambda=100$ and
-$\kappa'=\frac14$. Below the turning point $N_\lambda$ each block contributes $\pi$ to the sum $S$, and
-the phase $\psi$ advances by $\pi$ per block up to a position inside one quarter. In the Airy
-window the Maslov phase $\frac\pi4$ of the turning point cancels the $-\frac\pi4$ fixed by
-the limit-circle end in the equal-amplitude coordinates set at $\lambda=0$, so no quarter-period
-survives in those coordinates. Beyond it each block adds its
+$\kappa'=\frac14$. The solid curve is the rotation $\varphi_m$ per block, and the dashed line is the
+frame drift. Below the turning point $N_\lambda$ the curve is flat: each block contributes $\pi$ to
+the sum $S$, and the phase $\psi$ advances by $\pi$ per block up to a position inside one quarter.
+The narrow band at $N_\lambda$ is the Airy window. In it the Maslov phase $\frac\pi4$ of the turning
+point cancels the $-\frac\pi4$ fixed by the limit-circle end in the equal-amplitude coordinates set
+at $\lambda=0$, so no quarter-period survives in those coordinates. Beyond it each block adds its
 rotation and a drift. Where the rotation falls below the frame drift, near $N_{\rm dec}$, a
 dimerised chain becomes a Bessel problem (\Cref{sec:dimer}).}
 
@@ -197,7 +214,7 @@ Assume \Cref{hyp:Hk} and fix $K\ge1$. Then
 where $\Omega$ is the Airy phase of \Cref{lem:airyphase} and $C_0$ is absolute.
 \end{boxedlemma}
 
-The proof works in coordinates adapted to the turning point, in which the blocks become
+The proof works in coordinates adapted to the turning point. In them the blocks become
 Euler steps of the Airy equation. Write $z_m:=D_m^{-1}v_{2m-1}$ and define $(X_m,Y_m)$ by
 \begin{equation}\label{eq:XY}
   z_m=(-1)^m\bigl(X_m\,e_-+\tfrac{Y_m}{4\ell}\,e_+\bigr),\qquad\text{that is}\qquad
@@ -215,9 +232,10 @@ remains. So $X_m$ is, up to a factor, the average of $p$ over the block and $Y_m
 difference. The \emph{Airy angle} of block $m$ is
 $\varrho_m:=\hl C_\ell^{-1}\bigl(\hl D_m^{-1}(\psi_{2m-1})-m\pi\bigr)$, where $\hl C_\ell$ is the
 lift of $C_\ell$ with $\hl C_\ell(0)=-\pi/4$, the angle of $e_-$. \Cref{lem:airycoords}
-shows that the blocks act on $(X,Y)$ as Euler steps $I+h_m\mathsf B(x_m)$ of the Airy system, with
-$h_m=x_m-x_{m+1}=\ell^{-1}(1+o(1))$ and $\mathsf B(x)=\bigl(\begin{smallmatrix}0&1\\x&0\end{smallmatrix}\bigr)$,
-that $\varrho_{m+1}$ is the principal lift of one step applied to $\varrho_m$, and that
+shows three things. The blocks act on $(X,Y)$ as Euler steps $I+h_m\mathsf B(x_m)$ of the Airy
+system, with
+$h_m=x_m-x_{m+1}=\ell^{-1}(1+o(1))$ and $\mathsf B(x)=\bigl(\begin{smallmatrix}0&1\\x&0\end{smallmatrix}\bigr)$.
+The angle $\varrho_{m+1}$ is the principal lift of one step applied to $\varrho_m$. And
 the window starts with $X_{m_L}>0$ and $Y_{m_L}/X_{m_L}\ge-C\ell/N_\lambda$.
 
 \begin{proof}[Proof of \Cref{blem:window}]

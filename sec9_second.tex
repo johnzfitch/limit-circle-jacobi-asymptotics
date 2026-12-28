@@ -1,11 +1,14 @@
 \section{The second-order term}\label{sec:second}
 
-For a shifted power the error in \Cref{thm:rate} is of exact order $N_\lambda^{-1}$, and its
-coefficient is universal up to the curvature of the links. This section computes it. The
-first-order phase is evaluated with the true link function, and the remaining
-$1/N_\lambda$ term is the first Born term of the uniform Airy approximation on the whole
-half-line, whose coefficient reduces to a Hadamard finite part of an explicit local
-density.
+For a shifted power the error in \Cref{thm:rate} is of exact order $N_\lambda^{-1}$. This section
+computes its coefficient, which depends only on $\alpha$ and on the curvature of the links (the number $\kappa_2$ below). For
+$a_n=n^2$, for example, the result is $\psi=\Phi-0.0749/N_\lambda+O(N_\lambda^{-4/3})$. In the
+proof the first-order phase is evaluated with the true link function. The remaining
+$1/N_\lambda$ term is the first Born term of the uniform Airy approximation on the whole half-line,
+that is, the first correction when the residual of the Airy comparison is treated as a
+perturbation. Its coefficient reduces to a Hadamard finite part of an explicit local density. A
+finite part is the value of an integral that diverges at an endpoint, here the turning point, after
+the divergent powers are removed.
 
 Throughout this section $b\equiv0$ and
 \begin{equation}\label{eq:H2}
@@ -26,19 +29,19 @@ Consequently the eigenvalues of every $H_t$ satisfy, with $\nu_j:=(j\pi+t+s\pi/2
 \]
 \end{theorem}
 
-The constant has two parts. The part $\kappa_2J_\alpha$ is classical: it is the change of the
+The constant has two parts. The part $\kappa_2J_\alpha$ is classical. It is the change of the
 first-order action when the links are bent at relative order $n^{-2}$ (\Cref{lem:kappa2}).
-The part $(2\alpha-1)J_\alpha/24$ is the quantum correction (\Cref{prop:K2}). For the Berg--Valent
-chain, $a_k=2k\sqrt{4k^2-1}=4k^2(1-\frac1{8k^2}+O(k^{-4}))$, so $\alpha=2$, $s=0$ and
-$\kappa_2=-\frac18=-\frac{2\alpha-1}{24}$: the $1/N_\lambda$ term vanishes, consistently with Valent's
-closed form (\Cref{ex:bv}), although the exponentially small remainder seen there is a
-property of the exact solution and not of the rule.
+The part $(2\alpha-1)J_\alpha/24$ is the quantum correction (\Cref{prop:K2}). In the Berg--Valent
+chain the two parts cancel. There $a_k=2k\sqrt{4k^2-1}=4k^2(1-\frac1{8k^2}+O(k^{-4}))$, so
+$\alpha=2$, $s=0$ and $\kappa_2=-\frac18=-\frac{2\alpha-1}{24}$, and the $1/N_\lambda$ term vanishes.
+This is consistent with Valent's closed form (\Cref{ex:bv}). The exponentially small remainder
+seen there, however, is a property of the exact solution and not of the rule.
 
 \subsection{Set-up on the half-line}\label{sec:halfline}
 
 Put $h:=1/N_\lambda$ and $a(t,h):=\tilde a(t/h)/\lambda=\frac12(t+hs)^\alpha(1+\kappa_2h^2(t+hs)^{-2})$,
 so that $p$ solves \eqref{eq:Lpert} with $d\equiv0$. Then $Z=1/(2\hat a)$ has the form
-$Z(t,h)=t^{-\alpha}\mathcal Z(h/t)$ with $\mathcal Z$ analytic near $0$ and $\mathcal Z(0)=1$; at $h=0$,
+$Z(t,h)=t^{-\alpha}\mathcal Z(h/t)$ with $\mathcal Z$ analytic near $0$ and $\mathcal Z(0)=1$. At $h=0$,
 $Z=t^{-\alpha}$ and $t_p=1$. On the oscillatory side write $r:=-\zeta>0$ and
 $\vartheta:=\arccos Z\in[0,\frac\pi2)$ (in this section $\vartheta$ always has this meaning), so
 $g^2=r^{1/2}/(\hat a\sin\vartheta)$, and write
@@ -60,12 +63,14 @@ says what the proof computes: the $1/N$ term is the Moyal correction of the clas
 
 \subsection{Plan of the proof}
 
-The first-order phase is $\tilde\Phi$, the classical action of the true link function $\tilde a$; it
+The first-order phase is $\tilde\Phi$, the classical action of the true link function $\tilde a$.
+This is the smooth phase \eqref{eq:PhiA} for $A=\tilde a$, and step (iv) below writes it out. It
 differs from $\Phi$ by the classical curvature term $\kappa_2J_\alpha/N_\lambda$ (\Cref{lem:kappa2}). What
 remains is a quantum correction, and the proof computes it as the first Born term of the uniform
 Airy approximation on the whole half-line. Let $n_0:=\lceil\frac12/h\rceil$, let $f_A$ be the solution
 with $f_A=\psi_A$ at $n_0-1,n_0$, and write $(f_A(n),f_A(n+1))^{\mathsf T}=\Psi(n)c(n)$ as in
-\eqref{eq:vop}, with $c(n_0-1)=(1,0)$. Five steps, proved in \Cref{app:second}, lead to the constant.
+\eqref{eq:vop}, with $c(n_0-1)=(1,0)$. The following five steps lead to the constant. They are
+proved in \Cref{app:second}.
 \begin{enumerate}
 \item[(i)] The Langer data of \Cref{lem:langer} extend analytically from a compact interval to the
   half-line $[\frac14,\infty)$, with explicit growth (\Cref{lem:halfline}).
@@ -84,8 +89,8 @@ with $f_A=\psi_A$ at $n_0-1,n_0$, and write $(f_A(n),f_A(n+1))^{\mathsf T}=\Psi(
   $\Ai(-X)^2$ averages to $(2\pi X^{1/2})^{-1}$, the sum becomes the integral of a local density
   against $r^{-1/2}$.
 \end{enumerate}
-The turning point contributes only $O(h^{4/3})$ to $\mathcal F_2$, not $O(h)$, for a reason that is
-visible in (ii): the frozen residual is even in the step, so it is $O(h^2)$ per site, and the turning
+The turning point contributes only $O(h^{4/3})$ to $\mathcal F_2$, and not $O(h)$. The reason is
+visible in (ii). The frozen residual is even in the step, so it is $O(h^2)$ per site, and the turning
 window holds only $O(h^{-1/3})$ of the $h^{-1}$ sites that carry the density. So the whole coefficient of
 $1/N_\lambda$ comes from the oscillatory half-line, where it is the finite part computed next.
 
@@ -113,7 +118,7 @@ $-\frac5{16}\vartheta r^{-3}=\frac5{36}(1/\mathcal A)'$, and for $t_0>1$,
 $\int_{t_0}^\infty G_2=\int_{t_0}^\infty \mathcal D-\frac5{36}\mathcal A(t_0)^{-1}$.
 
 \step{finite part} Near $t=1$, $S=(t-1)^{1/2}\cdot$(analytic, nonzero), so $\mathcal D=(t-1)^{-5/2}\cdot$(analytic)
-and $1/\mathcal A=(t-1)^{-3/2}\cdot$(analytic). Hence $\int_{t_0}^\infty \mathcal D=\mathrm{f.p.}\!\int_1^\infty \mathcal D+
+and $1/\mathcal A=(t-1)^{-3/2}\cdot$(analytic). So $\int_{t_0}^\infty \mathcal D=\mathrm{f.p.}\!\int_1^\infty \mathcal D+
 \sum_{j=0,1}c_j(t_0-1)^{j-3/2}+O((t_0-1)^{1/2})$, with no logarithm and no constant from
 $1/\mathcal A$. Since $G_2=g\pp_2r^{-1/2}$ is integrable at $1$, the singular terms cancel and
 $K_2=\frac12\,\mathrm{f.p.}\!\int_1^\infty \mathcal D$.
@@ -130,7 +135,7 @@ half-integers, so the finite part is the value at $\epsilon=0$ of the analytic c
 $\int \mathcal D(t-1)^\epsilon dt$ and is unchanged by the substitution. With
 $\mathcal M(\gamma):=\int_0^1w^{1/\alpha}(1-w^2)^{-\gamma}dw=\frac12\B(\frac12+\frac1{2\alpha},1-\gamma)$ continued
 in $\gamma$, the recursion $\B(p,q-1)=\B(p,q)(p+q-1)/(q-1)$ gives $\mathcal M(\frac12)=\alpha J_\alpha$,
-$\mathcal M(\frac32)=-J_\alpha$ and $\mathcal M(\frac52)=(1-2\alpha)J_\alpha/(3\alpha)$. Hence
+$\mathcal M(\frac32)=-J_\alpha$ and $\mathcal M(\frac52)=(1-2\alpha)J_\alpha/(3\alpha)$. So
 \[
   \mathrm{f.p.}\!\int_1^\infty \mathcal D\,dt=-\tfrac1{12}\bigl[-\mathcal M(\tfrac12)+(11\alpha-6)\mathcal M(\tfrac32)-15\alpha\mathcal M(\tfrac52)\bigr]
   =-\tfrac1{12}(1-2\alpha)J_\alpha=\tfrac{2\alpha-1}{12}J_\alpha
@@ -143,20 +148,20 @@ $\tilde\Phi(\lambda)=\Phi(\lambda)-\kappa_2J_\alpha/N_\lambda+O(N_\lambda^{-3})$
 \end{lemma}
 
 \begin{proof}
-At $\kappa_2=0$, $\tilde\Phi=\Phi$ exactly (\Cref{prop:evalS}). Differentiating
-$\tilde\Phi=y_\lambda\pi/2+\int_{y_\lambda}^\infty\arcsin W$, $W:=\lambda/2\tilde a$, in $\kappa_2$ at fixed $\lambda$,
-the boundary terms cancel because the integrand is $\pi/2$ at $y_\lambda$, and
+At $\kappa_2=0$, $\tilde\Phi=\Phi$ exactly (\Cref{prop:evalS}). Differentiate
+$\tilde\Phi=y_\lambda\pi/2+\int_{y_\lambda}^\infty\arcsin W$, $W:=\lambda/2\tilde a$, in $\kappa_2$ at fixed $\lambda$.
+The boundary terms cancel because the integrand is $\pi/2$ at $y_\lambda$, and
 $\partial_{\kappa_2}W=-W(y+s)^{-2}(1+\kappa_2(y+s)^{-2})^{-1}$. At $\kappa_2=0$ this gives
-$-\int_N^\infty(N/v)^\alpha v^{-2}(1-(N/v)^{2\alpha})^{-1/2}dv=-J_\alpha/N$. In the variable $u=v/v_\lambda$, where
-$v_\lambda$ is the turning point, the turning point stays at $u=1$, each $\kappa_2$-derivative brings a
-factor $v_\lambda^{-2}$ and keeps the integrand $O((u-1)^{-1/2})$ at $u=1$, so the second derivative is
-$O(N^{-3})$ uniformly for bounded $\kappa_2$.
+$-\int_N^\infty(N/v)^\alpha v^{-2}(1-(N/v)^{2\alpha})^{-1/2}dv=-J_\alpha/N$. Now use the variable
+$u=v/v_\lambda$, where $v_\lambda$ is the turning point. The turning point stays at $u=1$, and each
+$\kappa_2$-derivative brings a factor $v_\lambda^{-2}$ and keeps the integrand $O((u-1)^{-1/2})$ at
+$u=1$. So the second derivative is $O(N^{-3})$ uniformly for bounded $\kappa_2$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:second}]
-Apply \Cref{thm:olver} on the window $[n_0,n_1]$, $n_1h\approx3$, to obtain $f_B$; exactly as
-in \Cref{lem:K}, $p=c_K(f_A+\eta_Kf_B)$ with $|\eta_K|\le Ce^{-c/h}$, and the coefficients of $f_B$
-in the basis $(\psi_A,\psi_B)$ converge and stay bounded beyond $n_1$ by the forward
+Apply \Cref{thm:olver} on the window $[n_0,n_1]$, $n_1h\approx3$, to obtain $f_B$. Exactly as
+in \Cref{lem:K}, $p=c_K(f_A+\eta_Kf_B)$ with $|\eta_K|\le Ce^{-c/h}$. The coefficients of $f_B$
+in the basis $(\psi_A,\psi_B)$ converge and stay bounded beyond $n_1$, by the forward
 induction of \Cref{lem:forward} (at $n_1$ the site is oscillatory, so $\Lambda^{(B)}(n_1)\le1+2d$).
 So the coefficient vector of $p/c_K$ converges to $C=c(\infty)+O(e^{-c/h})$, and by
 \Cref{lem:reading} and \Cref{lem:forward}, $\psi\equiv\tilde\Phi-\arg(C_1+iC_2)=\tilde\Phi-\mathcal F_2+O(h^2)$
@@ -167,6 +172,7 @@ $\psi(\lambda_j)=t+j\pi$ for $N_{\lambda_j}$.
 \end{proof}
 
 The remainder $O(N_\lambda^{-4/3})$ comes from the turning-point region in
-\Cref{lem:riemann} and is not sharp; numerically the deviation of $N_\lambda r_j$ from its limit decays
-like $N_\lambda^{-2}$, that is, the remainder is $O(N_\lambda^{-3})$ for smooth chains (\Cref{sec:numerics}). If $|e_k|\le C_ek^{-2-\delta}$ with $0<\delta<1$, the same proof gives the
+\Cref{lem:riemann}, and it is not sharp. Numerically the deviation of $N_\lambda r_j$ from its limit
+decays like $N_\lambda^{-2}$, that is, the remainder is $O(N_\lambda^{-3})$ for smooth chains
+(\Cref{sec:numerics}). If $|e_k|\le C_ek^{-2-\delta}$ with $0<\delta<1$, the same proof gives the
 remainder $O(N_\lambda^{-4/3}+N_\lambda^{-1-\delta})$.

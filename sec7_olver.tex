@@ -1,44 +1,60 @@
 \section{A discrete Olver bound}\label{sec:olver}
 
-The first-order law needed only a qualitative Airy limit on a window of fixed size $K$
-(\Cref{blem:window}). Rates, the second-order term and the application to singular
-limits in \Cref{sec:apps} need more: a comparison of the Jacobi recurrence with Airy
-functions on a window of macroscopic size around the turning point, with an error
-bound that is uniform across the turning point. This section proves such a bound,
-\Cref{thm:olver}, by a discrete variation of parameters modelled on Olver's error
-bounds for the Liouville--Green--Airy approximation \cite[Ch.~11]{Olver1974}. It is an
-exact inequality for an arbitrary three-term recurrence and an arbitrary pair of
-comparison sequences of Airy type; all the analysis of a particular chain goes into the
-size of one sum $V$, which \Cref{lem:V} estimates for the Langer comparison functions
-of a power-like link function.
+The theorem of this section, \Cref{thm:olver}, compares a solution of a three-term recurrence with
+Airy functions, site by site, with an explicit bound for the error. Recall that $\Ai$ is the
+\emph{recessive} solution of $y''=xy$: it decays as $x\to+\infty$, and it oscillates for $x<0$. The
+second solution $\Bi$ grows as $x\to+\infty$ and is called \emph{dominant}. The regular solution
+$p$ has the shape of $\Ai$, with the Airy variable $x$ decreasing along the chain. It increases below
+the turning point, where $x>0$ (\Cref{lem:hyperbolic}), and oscillates beyond it, where $x<0$.
 
-Discrete analogues of Olver's theorem exist \cite{GeronimoBrunoVanAssche2004,Geronimo2009},
-and the uniform bounds of Fischer, Burgarth and Lonigro \cite{FBL2026} rest on them. The error
-analysis there weights the error by an auxiliary function built from the Hankel function
-$H^{(1)}_{1/3}$: $\tilde w_1$ in \cite[Def.~A.2]{FBL2026}, who take it from \cite[eq.~(4.4)]{GeronimoBrunoVanAssche2004},
-and $\tilde u_j$, $\tilde w^{(j)}$ in \cite[(2.22), (3.51)]{Geronimo2009}. On the real line this function is
-$\Ai-i\Bi$ for negative argument and $-2i\Ai$ for positive argument \cite[(A.14)--(A.16)]{FBL2026}, so it
-is not a solution of the Airy equation on any interval that contains the turning point. The error
-analysis nevertheless treats it as one: \cite[(B.43)--(B.44)]{FBL2026} bound its residual as that of an
-Airy solution, citing \cite[p.~119]{GeronimoBrunoVanAssche2004}, and the proof in \cite[App.~A, near
-(A.43)]{Geronimo2009} uses its Wronskian with $\Ai_1$. No Airy solution can replace it, since an Airy
-solution that is recessive for positive argument is a multiple of $\Ai$, which vanishes for negative
-argument. We have read \cite{Geronimo2009} and \cite{FBL2026} at these places but not
-\cite{GeronimoBrunoVanAssche2004} itself. \Cref{thm:olver} avoids the auxiliary function: its kernel is
-built from the two real Airy functions, and its only weights are Olver's envelopes. Monotone envelopes
-are what make this possible, as explained after the statement.
+The first-order law needed only an Airy limit without a rate, on a window $|x_m|<K$ of fixed size
+$K$ (\Cref{blem:window}). Rates, the second-order term and the application to singular limits in
+\Cref{sec:apps} need a much wider window, whose width is proportional to the site number of the
+turning point, and an error bound that is uniform across the turning point. For example, for
+$a_n=n^2$ and $\lambda=20000$ the turning point is at site $N_\lambda=100$. The window $|x_m|<1$ holds
+three blocks, that is six sites. The window of \Cref{sec:rates} runs from site $49$ to site $282$.
+
+The proof is a discrete variation of parameters, modelled on Olver's error bounds for the
+Liouville--Green--Airy approximation of differential equations near a turning point
+\cite[Ch.~11]{Olver1974}. The bound is an exact inequality for
+an arbitrary three-term recurrence and an arbitrary pair of comparison sequences of Airy type. For a
+particular chain all the analysis goes into the size of one sum $V$, which \Cref{lem:V} estimates for
+the Langer comparison functions of a power-like link function.
+
+Discrete analogues of Olver's theorem exist \cite{GeronimoBrunoVanAssche2004,Geronimo2009}, and the
+uniform bounds of Fischer, Burgarth and Lonigro \cite{FBL2026} rest on them. The error analysis in
+those works weights the error by an auxiliary function built from the Hankel function
+$H^{(1)}_{1/3}$. It is $\tilde w_1$ in
+\cite[Def.~A.2]{FBL2026}, who take it from \cite[eq.~(4.4)]{GeronimoBrunoVanAssche2004}, and it is
+$\tilde u_j$, $\tilde w^{(j)}$ in \cite[(2.22), (3.51)]{Geronimo2009}. On the real line this function
+is $\Ai-i\Bi$ for negative argument and $-2i\Ai$ for positive argument
+\cite[(A.14)--(A.16)]{FBL2026}. So it is not a solution of the Airy equation on any interval that
+contains the turning point. The error analysis treats it as one all the same:
+\cite[(B.43)--(B.44)]{FBL2026} bound its residual as that of an Airy solution, citing
+\cite[p.~119]{GeronimoBrunoVanAssche2004}, and the proof in
+\cite[App.~A, near (A.43)]{Geronimo2009} uses its Wronskian with $\Ai_1$. No Airy solution can
+replace it, since an Airy solution that is recessive for positive argument is a multiple of $\Ai$,
+which has zeros for negative argument. We have read \cite{Geronimo2009} and \cite{FBL2026} at these
+places, but not \cite{GeronimoBrunoVanAssche2004} itself.
+
+\Cref{thm:olver} avoids the auxiliary function. Its kernel is built from the two real Airy
+functions, and its only weights are Olver's envelopes. Monotone envelopes are what make this
+possible, as we explain just before the theorem.
 
 \subsection{Envelopes and the theorem}
 
-Let $c_*\approx-0.366046$ be the largest root of $\Ai=\Bi$. Olver's envelopes
-\cite[Ch.~11, \S2]{Olver1974} are
+Olver's envelopes are two weights: $\mathsf M$ for the common size of $\Ai$ and $\Bi$, and
+$\mathsf E$ for the growth of $\Bi$ against $\Ai$. Let $c_*\approx-0.366046$ be the largest root of
+$\Ai=\Bi$. The envelopes \cite[Ch.~11, \S2]{Olver1974} are
 \[
   \begin{aligned}
   \mathsf E(x)&:=\sqrt{\Bi(x)/\Ai(x)}, &\mathsf M(x)&:=\sqrt{2\Ai(x)\Bi(x)} &&(x\ge c_*),\\
   \mathsf E(x)&:=1, &\mathsf M(x)&:=\sqrt{\Ai(x)^2+\Bi(x)^2} &&(x\le c_*).
   \end{aligned}
 \]
-We use four elementary facts about them.
+For example $\mathsf E(0)=1.316$ and $\mathsf M(0)=0.661$, while $\mathsf E(2)=9.72$ and
+$\mathsf M(2)=0.480$: the weight $\mathsf E$ grows fast and $\mathsf M$ changes little. We use four
+facts about the envelopes.
 \begin{enumerate}
 \item[(A1)] $\mathsf E$ is continuous and nondecreasing, since $(\Bi/\Ai)'=1/(\pi\Ai^2)>0$.
 \item[(A2)] $|\Ai|\le\mathsf E^{-1}\mathsf M$ and $|\Bi|\le\mathsf E\mathsf M$; for $x\ge c_*$ the
@@ -50,18 +66,19 @@ We use four elementary facts about them.
   9.7.8, 9.8.21).
 \end{enumerate}
 Numerically $\mathsf m_0=0.48483$ (at $x=\frac12$) and $\mathsf k(x)(1+|x|)^{-1/2}\uparrow1$ as
-$x\to-\infty$ (\Cref{app:repro}); only finiteness is used.
+$x\to-\infty$ (\Cref{app:repro}). The proofs use only that $\mathsf m_0$ and $\mathsf k_0$ are finite.
 
-Consider a three-term operator on the sites $n_0-1\le n\le n_1+1$,
+The setting of the theorem is a three-term operator on the sites $n_0-1\le n\le n_1+1$,
 \begin{equation}\label{eq:Lgeneral}
   (\mathcal Lf)(n):=\mathsf a_{n+1}f(n+1)+\mathsf a_nf(n-1)-\mathsf d_nf(n),\qquad
   \mathsf a_n>0,\quad \mathsf d_n\in\CC,
 \end{equation}
-together with real numbers $x_n$, strictly decreasing in $n$, and $g_n>0$. Put
-$\psi_A(n):=g_n\Ai(x_n)$, $\psi_B(n):=g_n\Bi(x_n)$ and
-$W_n:=\mathsf a_{n+1}\bigl(\psi_A(n)\psi_B(n+1)-\psi_A(n+1)\psi_B(n)\bigr)$, and assume
-$W_n\neq0$. Since the residual $\mathcal L(g\chi(x))(n)$ is linear in the Airy solution
-$\chi$ and $W_n\ne0$, there are unique numbers $\pp_n,\qq_n\in\CC$ with
+together with real numbers $x_n$, strictly decreasing in $n$, and $g_n>0$. The comparison sequences
+are $\psi_A(n):=g_n\Ai(x_n)$ and $\psi_B(n):=g_n\Bi(x_n)$. Their Casoratian, the discrete Wronskian,
+is $W_n:=\mathsf a_{n+1}\bigl(\psi_A(n)\psi_B(n+1)-\psi_A(n+1)\psi_B(n)\bigr)$, and we assume
+$W_n\neq0$. They need not solve $\mathcal Lf=0$. For an Airy solution $\chi$ we call
+$\mathcal L(g\chi(x))(n)$ the \emph{residual} of the sequence $g_n\chi(x_n)$. It is linear in $\chi$, and
+$W_n\ne0$, so there are unique numbers $\pp_n,\qq_n\in\CC$ with
 \begin{equation}\label{eq:residual}
   \mathcal L\bigl(g\,\chi(x)\bigr)(n)=\chi(x_n)\,\pp_n+\chi'(x_n)\,\qq_n
   \qquad\text{for every solution $\chi$ of }\chi''=x\chi .
@@ -72,12 +89,16 @@ With $\mathsf E_n:=\mathsf E(x_n)$, $\mathsf M_n:=\mathsf M(x_n)$ and $\mathsf k
   V:=\sum_{n=n_0}^{n_1}v_n,\qquad
   \theta_D:=\max_{n_0\le n\le n_1}\frac{g_n|\qq_n|}{\pi|W_n|}.
 \]
+The sum $V$ measures the residuals over the whole window. In the theorem the error of $f_A$ is at
+most $e^{2V}-1$ times the bound $g_n\mathsf E_n^{-1}\mathsf M_n$ that (A2) gives for $|\psi_A(n)|$, and
+$e^{2V}-1$ is about $2V$ when $V$ is small. The number $\theta_D$ is needed only for $f_B$.
 
-The kernel of the comparison below contains the factors $\mathsf E_n^2/\mathsf E_j^2$ between the
-sites $n$ and $j$ of a summation. Olver's choice of directions (the recessive function is started at
-the end where it is smallest and summed towards decreasing $x$, the dominant one from the other end)
-together with the monotonicity of $\mathsf E$ makes every such factor at most one. That is the only
-property of the weights the proof uses, and it is the reason no auxiliary Airy-type function is needed.
+The error at a site $n$ is a sum over sites $j$, and the kernel of this sum contains the factors
+$\mathsf E_n^2/\mathsf E_j^2$. Olver's choice of directions keeps them bounded. The recessive
+function is started at the end where it is smallest and summed towards decreasing $x$, and
+the dominant one is started from the other end. Since $\mathsf E$ is monotone, every such factor is
+then at most one. This is the only property of the weights that the proof uses, and it is the reason
+why no auxiliary Airy-type function is needed.
 
 \begin{theorem}{Discrete Olver bound}{olver}
 In this setting, let $f_A$ be the solution of $\mathcal Lf=0$ with $f_A=\psi_A$ at $n_0-1$ and
@@ -94,14 +115,15 @@ Then for $n_0-1\le n\le n_1+1$
 the matrix with columns $(\psi_A(n),\psi_A(n+1))^{\mathsf T}$ and $(\psi_B(n),\psi_B(n+1))^{\mathsf T}$, so
 $\det\Psi(n)=W_n/\mathsf a_{n+1}$. Put $\beta_i(n):=(\mathcal L\psi_i)(n)$. If $T_n$ is the transfer
 matrix of $\mathcal Lf=0$ from $F(n-1)$ to $F(n)$, then
-$\Psi(n)=T_n\Psi(n-1)+e_2(\beta_A(n),\beta_B(n))/\mathsf a_{n+1}$. Writing a solution as
-$F(n)=\Psi(n)c(n)$ and inverting $\Psi(n)$ gives the exact recursion
+$\Psi(n)=T_n\Psi(n-1)+e_2(\beta_A(n),\beta_B(n))/\mathsf a_{n+1}$. Write a solution as
+$F(n)=\Psi(n)c(n)$. If $\psi_A$ and $\psi_B$ solved the recurrence, $c(n)$ would not depend on $n$.
+In general, inverting $\Psi(n)$ gives the exact recursion
 \begin{equation}\label{eq:vop}
   c(n)=c(n-1)+\frac{\sigma(n)}{W_n}\begin{pmatrix}\psi_B(n)\\-\psi_A(n)\end{pmatrix},\qquad
   \sigma(n):=\beta_A(n)c_1(n-1)+\beta_B(n)c_2(n-1),
 \end{equation}
-and $f(n)=\psi_A(n)c_1(n-1)+\psi_B(n)c_2(n-1)=\psi_A(n)c_1(n)+\psi_B(n)c_2(n)$, the
-increment in \eqref{eq:vop} being orthogonal to $(\psi_A(n),\psi_B(n))$.
+and $f(n)=\psi_A(n)c_1(n-1)+\psi_B(n)c_2(n-1)=\psi_A(n)c_1(n)+\psi_B(n)c_2(n)$. The two expressions
+agree because the increment in \eqref{eq:vop} is orthogonal to $(\psi_A(n),\psi_B(n))$.
 
 \step{the residual of a moving Airy function} $\sigma(n)$ is the residual
 \eqref{eq:residual} of $\chi=c_1(n-1)\Ai+c_2(n-1)\Bi$. By (A2) and the definition of
@@ -114,7 +136,7 @@ $|\chi'(x)|\le\mathsf k\,\mathsf E^{-1}\mathsf M(|c_1|+\mathsf E^2|c_2|)$, so
 
 \step{forward growth} By \eqref{eq:vop} and (A2), $|c_1(n)-c_1(n-1)|\le v_n\Lambda(n)$ and
 $\mathsf E_n^2|c_2(n)-c_2(n-1)|\le v_n\Lambda(n)$. Since $x_{n+1}<x_n$, (A1) gives
-$\mathsf E_{n+1}\le\mathsf E_n$, hence $\Lambda(n+1)\le(1+2v_n)\Lambda(n)$. For $f_A$,
+$\mathsf E_{n+1}\le\mathsf E_n$, and so $\Lambda(n+1)\le(1+2v_n)\Lambda(n)$. For $f_A$,
 $c(n_0-1)=(1,0)$, so $\Lambda(n_0)=1$ and $\Lambda(n)\le\prod_{j<n}(1+2v_j)$.
 
 \step{the error of $f_A$} For $n\ge n_0$,
@@ -126,25 +148,26 @@ because $x_j>x_n$ gives $\mathsf E_j\ge\mathsf E_n$. Summing,
 $|f_A(n)-\psi_A(n)|\le g_n\mathsf E_n^{-1}\mathsf M_n\sum_j2v_j\Lambda(j)
 \le g_n\mathsf E_n^{-1}\mathsf M_n\bigl(\prod_j(1+2v_j)-1\bigr)$.
 
-\step{backward, for $f_B$} Write \eqref{eq:vop} as $c(n)=(I+u_nw_n^{\mathsf T})c(n-1)$ with
+\step{backward, for $f_B$} For $f_B$ the recursion is run backwards from $n_1$. Write
+\eqref{eq:vop} as $c(n)=(I+u_nw_n^{\mathsf T})c(n-1)$ with
 $u_n=(\psi_B(n),-\psi_A(n))^{\mathsf T}/W_n$ and $w_n=(\beta_A(n),\beta_B(n))^{\mathsf T}$. From
 \eqref{eq:residual} and the Wronskian $\Ai\Bi'-\Ai'\Bi=1/\pi$,
 $\beta_A\psi_B-\beta_B\psi_A=-g_n\qq_n/\pi$, so $|w_n^{\mathsf T}u_n|\le\theta_D<1$ and
 $c(n-1)=c(n)-u_n\,w_n^{\mathsf T}c(n)/(1+w_n^{\mathsf T}u_n)$. Now $w_n^{\mathsf T}c(n)$ is the
-residual of $c_1(n)\Ai+c_2(n)\Bi$, bounded as in the second step by
+residual of $c_1(n)\Ai+c_2(n)\Bi$. As in the second step it is bounded by
 $(|\pp_n|+\mathsf k_n|\qq_n|)\mathsf E_n\mathsf M_n\Lambda_2(n)$ with
-$\Lambda_2(n):=\mathsf E_n^{-2}|c_1(n)|+|c_2(n)|$. Hence the two increments satisfy
-$\mathsf E_n^{-2}|\Delta c_1|,|\Delta c_2|\le v_n\Lambda_2(n)/(1-\theta_D)$, and since
-$\mathsf E_{n-1}\ge\mathsf E_n$, $\Lambda_2(n-1)\le(1+2v_n/(1-\theta_D))\Lambda_2(n)$, with
+$\Lambda_2(n):=\mathsf E_n^{-2}|c_1(n)|+|c_2(n)|$. So the two increments satisfy
+$\mathsf E_n^{-2}|\Delta c_1|,|\Delta c_2|\le v_n\Lambda_2(n)/(1-\theta_D)$. Since
+$\mathsf E_{n-1}\ge\mathsf E_n$, this gives $\Lambda_2(n-1)\le(1+2v_n/(1-\theta_D))\Lambda_2(n)$, with
 $\Lambda_2(n_1)=1$. The error $f_B(n)-\psi_B(n)=\psi_A(n)c_1(n)+\psi_B(n)(c_2(n)-1)$ is a sum
-over $n<j\le n_1$; now $\mathsf E_j\le\mathsf E_n$, so each increment of $c_1$ contributes at most
-$g_n\mathsf E_n\mathsf M_nv_j\Lambda_2(j)/(1-\theta_D)$, and the fourth step's summation gives the
+over $n<j\le n_1$. Now $\mathsf E_j\le\mathsf E_n$, so each increment of $c_1$ contributes at most
+$g_n\mathsf E_n\mathsf M_nv_j\Lambda_2(j)/(1-\theta_D)$, and the summation of the fourth step gives the
 bound.
 \end{proof}
 
-The theorem is an exact inequality: no expansion in a small parameter enters it. The
-coefficients $\mathsf d_n$ enter only through the residuals, which is why they may be complex. Two consequences are used
-repeatedly. Put $d:=e^{2V/(1-\theta_D)}-1$. Then:
+The theorem is an exact inequality, and no expansion in a small parameter enters it. The
+coefficients $\mathsf d_n$ enter only through the residuals, and this is why they may be complex. We
+use two consequences repeatedly. Put $d:=e^{2V/(1-\theta_D)}-1$. Then:
 \begin{enumerate}
 \item[(D1)] where $x_n\ge c_*$, $f_A(n)=\psi_A(n)(1+O_{\le\sqrt2d})$ and
   $f_B(n)=\psi_B(n)(1+O_{\le\sqrt2d})$; where $x_n\le c_*$,
@@ -153,14 +176,24 @@ repeatedly. Put $d:=e^{2V/(1-\theta_D)}-1$. Then:
   $|c^{(A)}_2(n)|\le\mathsf E_n^{-2}d$, $|c^{(B)}_2(n)-1|\le d$, $|c^{(B)}_1(n)|\le\mathsf E_n^2d$, so the
   Casoratian of $f_A$ and $f_B$ is $W_n(1+\omega)$ with $|\omega|\le2d+2d^2$.
 \end{enumerate}
-Here $O_{\le c}$ denotes a quantity of modulus at most $c$; (D2) is read off from the
+Here $O_{\le c}$ denotes a quantity of modulus at most $c$, and (D2) is read off from the
 third and fifth steps of the proof.
 
 \subsection{Langer comparison functions}
 
 We now construct $x_n$ and $g_n$ for a recurrence whose coefficients are samples of a
-smooth function, and estimate $V$. Let $h\in(0,h_0]$ be a small parameter, $T$ a
-compact interval, and $a(t,h)>0$ a family of functions with
+smooth function, and estimate $V$. Take first a constant coefficient $a$. The recurrence
+$af(n+1)+af(n-1)=f(n)$ has the solutions $e^{\pm n\theta}$ with $\cosh\theta=1/(2a)$. They grow or
+decay for $2a<1$ and oscillate for $2a>1$, and $2a=1$ is the turning point. When $a$ varies slowly,
+the exponents $\theta$ of the sites between the turning point and site $n$ add up. The Airy
+functions have the same form. For large $x>0$ they grow or decay like $e^{\pm\frac23x^{3/2}}$, up to a
+factor of order $x^{-1/4}$, and for $x<0$ they oscillate with a phase that advances like
+$\frac23|x|^{3/2}$. The Langer variable $\zeta$ is chosen so that $\frac23|x_n|^{3/2}$ is the integral
+that replaces this sum of exponents, on both sides of the turning point. The amplitude $g$ corrects
+the size.
+
+Let $h\in(0,h_0]$ be a small parameter, $T$ a compact interval, and $a(t,h)>0$ a family of functions
+with
 \begin{equation}\label{eq:ahyp}
   a(\cdot,h)\to a_0\ \text{in }C^4(T)\ (h\to0),\qquad a_0'>0\text{ on }T,\qquad
   2a_0(t_p^0)=1\text{ for some interior }t_p^0 .
@@ -187,8 +220,8 @@ $\hat a\,g^2\sinh(\sqrt\zeta\,\zeta')/\sqrt\zeta=-1$ hold on $T'$, read with $\c
 for $t>t_p$. If $a$ is real-analytic in $(t,h)$ near $T'\times\{0\}$, so are $\zeta$ and $g$.
 \end{lemma}
 
-\noindent The proof follows the $h=0$ data through a chain of continuous operations
-(\Cref{app:routine}).
+\noindent The proof is in \Cref{app:routine}. It follows the data at $h=0$ through a chain of
+continuous operations. The two identities are what make the residuals of the next lemma small.
 
 \begin{lemma}[Local residuals]\label{lem:R}
 Under \eqref{eq:ahyp}, the coefficients \eqref{eq:residual} of $\mathcal L_a$ with these $x_n$
@@ -218,7 +251,7 @@ equation $Y''=(\zeta+\eta s)Y$); call the results $\mathcal P(t,\eta)$ and $h^{1
 $\zeta\in C^3$ and $g,\hat a\in C^2$, both are $C^2$ in $\eta$ with uniform bounds. The
 equation is invariant under $(s,\eta)\mapsto(-s,-\eta)$, so $X_1(-s;-\eta)=X_1(s;\eta)$ and
 $X_2(-s;-\eta)=-X_2(s;\eta)$; and $\eta\mapsto-\eta$ exchanges the two stencil points, with
-$s_\pm(-\eta)=-s_\mp(\eta)$. Hence $\mathcal P$ is even and $\mathcal Q$ is odd in $\eta$.
+$s_\pm(-\eta)=-s_\mp(\eta)$. So $\mathcal P$ is even and $\mathcal Q$ is odd in $\eta$.
 
 \step{two identities} At $\eta=0$, $s_\pm=\pm\zeta'$ and $X_1(s)=\cosh(\sqrt\zeta s)$, so
 $\mathcal P(t,0)=g(2\hat a\cosh(\sqrt\zeta\zeta')-1)=0$ by the eikonal identity. The coefficient
@@ -236,18 +269,19 @@ replace Taylor's theorem: $\mathcal Q$, odd with vanishing linear term, is $O(\e
 Casoratian factor expanded about the midpoint $t+h/2$ is even in $\eta$.
 \end{proof}
 
-A perturbed operator
+The applications have a rough part $e_n$ in the links and a diagonal $d_n$. A perturbed operator
 \begin{equation}\label{eq:Lpert}
   (\mathcal Lf)(n)=a((n+1)h)(1+e_{n+1})f(n+1)+a(nh)(1+e_n)f(n-1)-(1-d_n)f(n),
 \end{equation}
-with $e_n>-1$ and $d_n\in\CC$, has the Casoratian $W_n(1+e_{n+1})$ for the same pair, and
-coefficients $\pp^{\rm ch}_n,\qq^{\rm ch}_n$ with
+with $e_n>-1$ and $d_n\in\CC$, has the Casoratian $W_n(1+e_{n+1})$ for the same pair, and its
+coefficients $\pp^{\rm ch}_n,\qq^{\rm ch}_n$ satisfy
 \begin{equation}\label{eq:Wlemma}
   |\pp^{\rm ch}_n-\pp_n|+h^{-1/3}|\qq^{\rm ch}_n-\qq_n|\le C\eta_n,\qquad
   \eta_n:=|e_n|+|e_{n+1}|+|d_n|,
 \end{equation}
-because $(\mathcal L-\mathcal L_a)\psi(n)=a((n+1)h)e_{n+1}\psi(n+1)+a(nh)e_n\psi(n-1)+d_n\psi(n)$ and
-$\psi(n\pm1)$ expands as in the first step above with bounded coefficients.
+because
+$(\mathcal L-\mathcal L_a)\psi(n)=a((n+1)h)e_{n+1}\psi(n+1)+a(nh)e_n\psi(n-1)+d_n\psi(n)$, and
+$\psi(n\pm1)$ expands as in the first step of the proof of \Cref{lem:R}, with bounded coefficients.
 
 \begin{lemma}[Size of $V$]\label{lem:V}
 Assume \eqref{eq:ahyp} and let $[n_0,n_1]$ be a set of sites with $nh\in T'$. For the
@@ -264,11 +298,11 @@ $h^{1/3}(1+|x_n|)^{1/2}\le h^{1/3}+|\zeta(nh)|^{1/2}$ is bounded. With $|W^{\rm 
 $g\le G_*$ and (A3),
 $v_n\le C(h^2+\eta_n)h^{-1/3}(1+|x_n|)^{-1/2}$. Since $|x_n|\ge r_0h^{-2/3}|nh-t_p|$ and the sites
 are spaced by $h$, $\sum_n(1+|x_n|)^{-1/2}\le C(1+h^{-1}\int_0^{|T|}(h^{-2/3}r_0s)^{-1/2}ds)\le Ch^{-2/3}$.
-Hence $V\le C(h^2+\bar\eta)h^{-1}$. The bound on $\theta_D$ is \Cref{lem:R} and \eqref{eq:Wlemma}
+So $V\le C(h^2+\bar\eta)h^{-1}$. The bound on $\theta_D$ is \Cref{lem:R} and \eqref{eq:Wlemma}
 divided by $|W_n|$.
 \end{proof}
 
 For the power-like chains of \Cref{sec:rates}, $\bar\eta\le C(h^{1+\delta''}+h^{\alpha-\beta})$, and
 \Cref{lem:V} gives $V\le C(h+h^{\delta''}+h^{\alpha-1-\beta})$. For the singular limits of
-\Cref{sec:apps}, $\bar\eta\le C(h^2+h^\alpha)$ and $V\le C(h+h^{\alpha-1})$: there $\alpha>1$ is
+\Cref{sec:apps}, $\bar\eta\le C(h^2+h^\alpha)$ and $V\le C(h+h^{\alpha-1})$. There $\alpha>1$ is
 exactly the condition that the perturbation is negligible across the Airy window.

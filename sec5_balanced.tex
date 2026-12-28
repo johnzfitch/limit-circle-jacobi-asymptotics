@@ -1,10 +1,13 @@
 \section{The first-order law for balanced links}\label{sec:balanced}
 
-For balanced links the near field reaches all the way to infinity, and
-\Cref{prop:nearfield} with $M=\infty$ is already the discrete Bohr--Sommerfeld rule. This
-section states it (\Cref{thm:discreteBS}), evaluates the sum $S$ in closed form
-(\Cref{prop:evalS}), and draws the consequences for eigenvalues, counting functions,
-and the growth of the Nevanlinna matrix. Rates follow in \Cref{sec:rates}.
+For balanced links the near field reaches all the way to infinity. So \Cref{prop:nearfield} holds
+with $M=\infty$, and it says that $\psi(\lambda)=S(\lambda)+o(1)$ as $\lambda\to+\infty$. This is the discrete
+Bohr--Sommerfeld rule (\Cref{thm:discreteBS}). We then evaluate the sum $S$ in closed form
+(\Cref{prop:evalS}). For $a_n=n^2$ and $\lambda=20000$, for example, adding up the terms gives
+$S=262.17$, and the closed form is $N_\lambda I_2=262.21$. The two differ by a term of size
+$N_\lambda^{-1/2}$ (\Cref{prop:evalS}(d)). From the rule and the closed form we draw the consequences
+for eigenvalues, for counting functions, and for the growth of the Nevanlinna matrix. Rates follow
+in \Cref{sec:rates}.
 
 \begin{theorem}{Discrete Bohr--Sommerfeld rule}{discreteBS}
 Assume \Cref{hyp:H} and $|b_n|\le C_b(1+n)^\beta$ with $\beta<\alpha-1$. Then
@@ -53,10 +56,10 @@ $\limsup|S-\Phi|\le\eta\pi/2$ for every $\eta>0$. Parts (a) and (b) are the same
 with $(1\pm\eta)c\,n^\alpha$ and with $c(n\pm s_0)^\alpha$.
 \end{proof}
 
-The phase \eqref{eq:Phi} is thus $\Phi(\lambda)=\int_0^\infty\arcsin(\min(1,\lambda/(2c(y+\kappa/\alpha)^\alpha)))dy$,
-the classical action of the shifted power with the absent link $a_0$ placed at $y=0$.
-\Cref{prop:evalS}(d) says that the discrete sum $S$ carries an oscillating term of
-size $N_\lambda^{-1/2}$ that $\psi$ does not have; \Cref{prop:hurwitz} identifies it.
+So the phase \eqref{eq:Phi} is $\Phi(\lambda)=\int_0^\infty\arcsin(\min(1,\lambda/(2c(y+\kappa/\alpha)^\alpha)))dy$.
+This is the classical action of the shifted power, with the absent link $a_0$ placed at $y=0$.
+By \Cref{prop:evalS}(d) the discrete sum $S$ carries an oscillating term of
+size $N_\lambda^{-1/2}$. The phase $\psi$ does not have this term, and \Cref{prop:hurwitz} identifies it.
 
 \subsection{Eigenvalues and counting for every extension}
 
@@ -90,9 +93,9 @@ $\frac12$ around the midpoint. The identity for $C_\alpha$ follows from $\B(x,y)
 with Legendre's duplication formula and the reflection formula $\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$. The negative half-line follows from the reflection identity.
 \end{proof}
 
-\Cref{cor:balanced}(b) shows the structure of the law: the slope
-$(2c)^{1/\alpha}\pi/I_\alpha$ is determined by $c$ and $\alpha$, the offset $\kappa/(2\alpha)$ by
-the $1/n$ term of the links, and the extension enters additively through $t/\pi$ in
+\Cref{cor:balanced}(b) shows how the law is built. The slope
+$(2c)^{1/\alpha}\pi/I_\alpha$ is determined by $c$ and $\alpha$. The offset $\kappa/(2\alpha)$ is
+determined by the $1/n$ term of the links. The extension enters additively through $t/\pi$, in
 the equal-amplitude normalisation of \Cref{prop:zero}.
 
 \begin{example}[The Berg--Valent chain]\label{ex:bv}
@@ -132,24 +135,25 @@ Thm.~1]{Levin1964} (for zeros on rays: Ch.~I, Thms.~25 and 29) gives completely 
 growth with the stated indicator, whose maximum $\pi\mathfrak n/\sin(\pi/(2\alpha))$ equals $T$.
 \end{proof}
 
-For $a_n=n^p$ this is Bochkov's theorem \cite{Bochkov2021}, here proved through the
-distribution of the zeros rather than through Taylor coefficients, and extended to the
+For $a_n=n^p$ this is Bochkov's theorem \cite{Bochkov2021}. Here it is proved through the
+distribution of the zeros and not through Taylor coefficients, and it is extended to the
 class of \Cref{hyp:H} with a small diagonal. For polynomial birth--death rates the two
 results overlap without nesting: Bochkov's theorem with the Berg--Szwarc reduction
 \cite[Thm.~1.11, Rem.~1.10]{BergSzwarc2017} covers all admissible rates, balanced or not.
 The indicator part of Valent's conjecture \cite[Conj.~1]{Valent1999} also follows from
-those results by a Tauberian argument: the positivity of the Taylor coefficients of the
-Stieltjes entry gives $\log M(r)\sim\tau r^{1/p}$, a theorem of Titchmarsh--Valiron type
+those results by a Tauberian argument. The positivity of the Taylor coefficients of the
+Stieltjes entry gives $\log M(r)\sim\tau r^{1/p}$. A theorem of Titchmarsh--Valiron type
 \cite[\S7.2]{BGT} turns this into the density of the positive zeros, and Levin's theorem
 gives the indicator. \Cref{cor:type} and its dimerised analogue (\Cref{cor:bd}) give a
-second route through the eigenvalue law; their new content is not the indicator but
-the $O(1)$ terms.
+second route, through the eigenvalue law. Their new content is the $O(1)$ terms and not the
+indicator.
 
 \subsection{What the slowly varying hypothesis does and does not give}\label{sec:hypH}
 
-\Cref{thm:discreteBS} is stated under a condition on first differences because that is what the
-near-field sums need. The three remarks below record what this hypothesis does not give: uniformity,
-an offset, and a rate for chains that are not close to a smooth symbol. None of them is used later.
+\Cref{thm:discreteBS} is stated under a condition on first differences, because the
+near-field sums need it. The three remarks below record what this hypothesis does not give:
+uniformity, an offset, and a rate for chains that are not close to a smooth symbol. None of them is
+used later.
 
 \begin{remark}[No uniformity over \Cref{hyp:H}]\label{rem:nonuniform}
 The proof of \Cref{thm:discreteBS} gives the error $C(K^{-3/2}+(\ell K)^{-1})+\eta(\lambda)$ with

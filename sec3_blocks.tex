@@ -1,18 +1,28 @@
 \section{Two-site blocks and an adiabatic normal form}\label{sec:blocks}
 
-The shear product of \Cref{thm:count} is a product of $2\times2$ matrices close to the
-identity, but the turning angle per block is not small: in the region where
-$\mu_m<2$ each block turns vectors by an angle of order one. This section shows that
-each block is exactly a rotation by $\varphi_m$ in a frame that changes slowly from
-block to block (\Cref{blem:block}), computes the frame change to first order
-(\Cref{lem:frame}), and sums the resulting errors by a normal-form transformation
-(\Cref{prop:adiabatic}). The proposition is stated for an arbitrary splitting of the
-frame change into a part that is kept and a part that is estimated; the balanced,
-dimerised and quantitative applications differ only in that choice.
+Beyond the turning point, a two-site block of the shear product of \Cref{thm:count} is a rotation in
+a skewed frame. Take the block whose two shear weights are both $1$. It is the matrix
+$U(1)L(1)=\bigl(\begin{smallmatrix}0&-1\\1&1\end{smallmatrix}\bigr)$. This is not a rotation matrix,
+but its third power is $-I$, so in suitable coordinates it turns the plane by $\frac\pi3$. In
+general, for zero diagonal, block $m$ is exactly a rotation by $\varphi_m=2\arcsin(\mu_m/2)$ in a
+frame $E_m$, as long as $\mu_m<2$ (\Cref{blem:block}). For $\mu_m=1$ this is the angle $\frac\pi3$ of the example.
+
+Near the turning point $\varphi_m$ is of order one, so there the blocks are not small perturbations
+of the identity. What is small is the change of the frame from one block to the next.
+\Cref{lem:frame} computes this change to first order. It has two parts: a \emph{drift}, which moves
+every angle by the same amount, and a part that oscillates with twice the angle. The oscillating
+parts of successive blocks largely cancel, and \Cref{prop:adiabatic} sums them by a change of
+variable, a normal form. It is called adiabatic because the frame changes slowly compared with the
+rotation. The proposition is
+stated for an arbitrary splitting of the frame change into a part that is kept and a part that is
+estimated. The balanced, dimerised and quantitative applications differ only in that choice.
 
 Throughout, $e_\pm:=(1,\pm1)/\sqrt2$, $\Jr:=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$,
 $\Sigma_1:=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$,
-$\Sigma_3:=\operatorname{diag}(1,-1)$, and $R(\varphi)$ is the rotation by $\varphi$. A
+$\Sigma_3:=\operatorname{diag}(1,-1)$, and $R(\varphi)$ is the rotation by $\varphi$. A matrix $g$
+with positive determinant sends a vector of angle $\vartheta$ to a vector of some angle
+$\hl g(\vartheta)$. A continuous choice of $\hl g(\vartheta)$ for all real $\vartheta$ is a
+\emph{lift} of $g$, and two lifts differ by a multiple of $2\pi$. A
 positive definite symmetric matrix moves every angle by less than $\pi/2$; its lift
 with this property is unique and is called its principal lift. A matrix $g$ with
 $\|g-I\|\le\epsilon<1$ also has a unique lift moving angles by at most
@@ -59,11 +69,13 @@ hyperbolic identities follow from $e^{4s}=(2+\mu)/(2-\mu)$ and $\mu=2\sin(\varph
 \end{proof}
 
 The \emph{frame angle} of block $m$ is $\chi_m:=\hl E_m^{-1}(\psi_{2m-1})$, with
-$\psi_{-1}:=0$. By the lemma, $\psi_{2m+1}=\hl T_m(\psi_{2m-1})$ becomes
+$\psi_{-1}:=0$. It is the partial phase before block $m$, read in the frame of that block. By the
+lemma, $\psi_{2m+1}=\hl T_m(\psi_{2m-1})$ becomes
 \begin{equation}\label{eq:frame-recursion}
   \chi_{m+1}=\hl F_m(\chi_m+\varphi_m),\qquad F_m:=E_{m+1}^{-1}E_m,\qquad
   \hl F_m:=\hl E_{m+1}^{-1}\circ\hl E_m .
 \end{equation}
+So one step is the rotation by $\varphi_m$ followed by the change of frame $F_m$.
 If $\mu_M\to0$ and $\rho_M\to1$ then $E_M\to I$, so $\chi_M-\psi_{2M-1}\to0$ and
 $\chi_M\to\psi$.
 
@@ -110,9 +122,9 @@ $-\sigma\cos2\vartheta-\frac{\varepsilon}{\cos(\varphi/2)}\sin2\vartheta
 =\operatorname{Re}(\Gamma e^{2i\vartheta})$.
 \end{proof}
 
-The first term, $\varepsilon_m\tan(\varphi_m/2)$, does not oscillate in $\vartheta$: it is a
-rotation of the frame, a \emph{drift}. Under \Cref{hyp:H} it is summable and harmless;
-for dimerised links $\varepsilon_m\approx-2\kappa'/N_m$ and the drift adds up to a
+The first term, $\varepsilon_m\tan(\varphi_m/2)$, does not oscillate in $\vartheta$. It is a
+rotation of the frame, and we call it the \emph{drift}. Under \Cref{hyp:H} it is summable and
+harmless. For dimerised links $\varepsilon_m\approx-2\kappa'/N_m$, and the drift adds up to a
 finite, nonzero phase (\Cref{prop:nearfield}).
 
 \paragraph{A diagonal.} If $b\not\equiv0$, block $m$ is
@@ -129,6 +141,14 @@ $\vartheta\mapsto\vartheta+\varphi_m+\delta_m(\vartheta)$ with $|\delta_m|\le2\o
 $\chi_{m+1}=\hl F_m(\chi_m+\varphi_m+\delta_m(\chi_m))$.
 
 \subsection{The normal form}
+
+The terms $\operatorname{Re}(\Gamma_me^{2i\vartheta})$ of \Cref{lem:frame} are too large to be
+summed in absolute value: when the sum starts near the turning point, already $\sum_m|\sigma_m|$
+grows like $\log N_\lambda$. But $\vartheta$ advances by $\varphi_m$ at every block, so these terms keep changing
+sign. The proposition replaces $\chi_m$ by $y_m=\chi_m+\operatorname{Re}(\xi_me^{2i\chi_m})$, with
+$\xi_m$ chosen so that the kept part of this term drops out of the recursion to first order. What is
+left are the estimated parts, terms of second order, the differences $\xi_{m+1}-\xi_m$ and the
+diagonal terms $\omega_m$ of \eqref{eq:omega}. They make up the quantity $\mathcal E_m$ below.
 
 \begin{proposition}{Adiabatic normal form}{adiabatic}
 Let $0\le m_1<M\le\infty$ and suppose that for $m_1\le m<M$ we have $\mu_m<2$,

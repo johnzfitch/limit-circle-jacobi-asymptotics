@@ -3,18 +3,19 @@
 
 \section{Technical estimates and auxiliary proofs}\label{app:routine}
 
-This appendix contains the estimates on which the main results rest but whose ideas are already
-explained in the main text: the geometry of the blocks near the turning point and the discretisation
-of the Airy equation (for \Cref{sec:turning}), the error sums of the normal form, the comparison with
-the Bessel system in weighted coordinates and the cost of a diagonal (for \Cref{sec:dimer}), the
-window lemmas of the rate theorem (\Cref{sec:rates}), the Langer functions on the half-line and the
-steps of the second-order theorem (\Cref{sec:second}), and two algebraic derivations.
+This appendix contains the estimates on which the main results rest, and whose ideas the main text
+has already explained. For \Cref{sec:turning} these are the geometry of the blocks near
+the turning point and the discretisation of the Airy equation. For \Cref{sec:dimer} they are the error
+sums of the normal form, the comparison with the Bessel system in weighted coordinates, and the
+cost of a diagonal. For \Cref{sec:rates} they are the window lemmas of the rate theorem, and for
+\Cref{sec:second} the Langer functions on the half-line and the steps of the second-order theorem.
+Two algebraic derivations come last.
 
 \subsection{Blocks near the turning point}
 
 Throughout this subsection \Cref{hyp:Hk} holds, $m_\lambda$ is the least $m\ge m_0$ with $\mu_m<2$
 and $N'_\lambda:=N_{m_\lambda}$, where $m_0$ is fixed so large that $A$ is increasing on
-$[m_0,\infty)$; $\ell$, $x_m$, $m_L$ and $m_R$ are as in \Cref{sec:turning}.
+$[m_0,\infty)$. The quantities $\ell$, $x_m$, $m_L$ and $m_R$ are as in \Cref{sec:turning}.
 
 \begin{lemma}[Block geometry]\label{lem:geometry}
 There are $m_0$ and $C$, and for each $\lambda$ large the following hold.
@@ -51,8 +52,8 @@ $\psi_{2m_L-1}\in(m_L\pi-\pi/2,m_L\pi)$.
 \begin{proof}
 At block $m_L$, $\lambda-2A_{m_L}=A_{m_L}x_{m_L}/(4\ell^2)\ge c\lambda KN_\lambda^{-2/3}$. For
 $n_1\le k\le2m_L$ the links increase and $a_{2m_L}\le A_{m_L}(1+C/N_\lambda)$, so
-$a_k+a_{k+1}\le2A_{m_L}(1+C/N_\lambda)$; the finitely many $k<n_1$ are covered for $\lambda$
-large; and $|b_k|\le CN_\lambda^\beta=o(\lambda N_\lambda^{-2/3})$ because
+$a_k+a_{k+1}\le2A_{m_L}(1+C/N_\lambda)$. The finitely many $k<n_1$ are covered for $\lambda$
+large, and $|b_k|\le CN_\lambda^\beta=o(\lambda N_\lambda^{-2/3})$ because
 $\beta<\alpha-2/3$. The location of $\psi_{2m_L-1}$ is \Cref{lem:hyperbolic} with $k=2m_L-1$.
 \end{proof}
 
@@ -69,7 +70,7 @@ Fix $K\ge1$. For $\lambda\ge\lambda_0(K)$ and $m_L\le m<m_R$:
 
 \begin{proof}
 \step{block matrices} By \Cref{blem:block}, $D_{m+1}^{-1}T_mD_m=e^{\varepsilon_m\Sigma_3}T_1(\mu_m)$.
-Hence $(X,Y)_{m+1}=M_m(X,Y)_m$ with $M_m=C_\ell^{-1}(-e^{\varepsilon_m\Sigma_3}T_1(\mu_m))C_\ell$,
+So $(X,Y)_{m+1}=M_m(X,Y)_m$ with $M_m=C_\ell^{-1}(-e^{\varepsilon_m\Sigma_3}T_1(\mu_m))C_\ell$,
 and with $\delta_m:=u_m/2=-x_m/(8\ell^2)$ the exact part is
 \[
   C_\ell^{-1}\bigl(-T_1(2-2\delta_m)\bigr)C_\ell=
@@ -79,7 +80,7 @@ and with $\delta_m:=u_m/2=-x_m/(8\ell^2)$ the exact part is
 (by direct multiplication). Since $C_\ell^{-1}$ has norm at most $4\ell$, the mismatch contributes at
 most $C\ell|\varepsilon_m|\le C\ell/N_\lambda$, and a diagonal contributes at most
 $C\ell(|b_{2m}|+|b_{2m+1}|)/A_m\le C\ell N_\lambda^{\beta-\alpha}$ by the computation before
-\eqref{eq:omega}; both are $o(1/\ell)$ because $\ell^2\asymp N_\lambda^{2/3}$ and $\beta<\alpha-2/3$.
+\eqref{eq:omega}. Both are $o(1/\ell)$ because $\ell^2\asymp N_\lambda^{2/3}$ and $\beta<\alpha-2/3$.
 The grid steps are $h_m=4\ell^2\mu_m(1-e^{-(\log A_{m+1}-\log A_m)})=16\alpha\ell^2N_\lambda^{-1}(1+o(1))
 =\ell^{-1}(1+o(1))$ uniformly on the window, by \Cref{lem:geometry}(a) and the choice of $\ell$.
 Comparing entries, the diagonal of the exact part is $1+O(K/\ell^2)$, its $(1,2)$ entry
@@ -91,11 +92,11 @@ of $D_{m+1}^{-1}T_mD_m=-C_\ell M_mC_\ell^{-1}$. Deform $(\mu_m,\rho_m,\rho_{m+1}
 $(2,1,1,0)$; along the path $\|M-I\|<1$. At the end, $T_1(2)$ carries $e_-$ (angle $-\pi/4$)
 through $L(2)$ to angle $\pi/4$ and through $U(2)$ to $3\pi/4$, with canonical increments
 $\pi/2$ each, while $M=\bigl(\begin{smallmatrix}1&1/\ell\\0&1\end{smallmatrix}\bigr)$ fixes the
-angle $0$; so both sides send $-\pi/4$ to $3\pi/4$, and they agree throughout. Since lifts
+angle $0$. So both sides send $-\pi/4$ to $3\pi/4$, and they agree throughout. Since lifts
 of linear maps commute with translation by $\pi$, this is (b).
 
 \step{the start} At $m_L$, \Cref{lem:startwindow} and the fact that a positive diagonal
-matrix maps each open quadrant into itself give $\Theta_{m_L}\in(m_L\pi-\pi/2,m_L\pi)$; since
+matrix maps each open quadrant into itself give $\Theta_{m_L}\in(m_L\pi-\pi/2,m_L\pi)$. Since
 $\hl C_\ell$ maps $(-\pi/2,\pi/2)$ onto $(-3\pi/4,\pi/4)$, $\varrho_{m_L}\in(-\pi/2,\pi/2)$ is
 the principal angle of $(X,Y)_{m_L}$. By \eqref{eq:zm} and \Cref{lem:hyperbolic},
 $X_{m_L}>0$ and $Y_{m_L}/X_{m_L}=4\ell(r-c'_{m_L})/(r+c'_{m_L})$ with
@@ -128,7 +129,7 @@ $\bar\varepsilon_m^2e^{4s_m}\le CN_m^{-2}u_m^{-1}$, $\omega_m\le CN_m^{\beta-\al
 $|\xi_m|\le\alpha/(\sqrt2N_mu_m^{3/2})+C|\kappa'|/(N_m\mu_mu_m)$. For the differences we
 use $|\mu_m-\mu_{m+1}|\le C\mu_m/N_m$, $|\varphi_{m+1}-\varphi_m|\le C/(N_mu_m^{1/2})$,
 $|\Delta(1/\sin\varphi_m)|\le C/(N_m\mu_mu_m^{3/2})$ and
-$|\bar\sigma_{m+1}-\bar\sigma_m|\le C\mu_m/(N_m^2u_m^2)$; the last follows from
+$|\bar\sigma_{m+1}-\bar\sigma_m|\le C\mu_m/(N_m^2u_m^2)$. The last follows from
 $\partial_\mu[s(\mu)-s(\mu e^{-h})]\le Ch/u^2$, $\partial_h[\dots]\le C\mu/u$ and
 $|\bar\ell_{m+1}-\bar\ell_m|\le CN_m^{-2}$, and involves no second difference of $r$. The
 factor $\mu_m$ in $\bar\sigma$ cancels the $1/\mu_m$ in $\Delta(1/\sin\varphi)$, and
@@ -151,8 +152,8 @@ $|\xi_{m+1}||\bar\varepsilon_m|e^{2s_m}\le CN_m^{-2}u_m^{-2}$.
 $\mu_m\le C(N_\lambda/N_m)^\alpha$. The balanced terms are $O(N_m^{-2})$, $O(\mu_mN_m^{-1-\delta})$
 and $O(N_m^{\beta-\alpha})$ and sum to $C(N_\lambda^{-1}+N_\lambda^{-\delta}+N_\lambda^{1+\beta-\alpha})$.
 The dimerised terms are $|\xi^{\rm dim}_m|\le C/(N_m\mu_m)\le CN_m^{\alpha-1}/\lambda$,
-$|\Delta\xi^{\rm dim}_m|\le CN_m^{\alpha-2}/\lambda$ and $|\xi_m||\bar\varepsilon_m|\le CN_m^{\alpha-2}/\lambda$;
-summed up to $M$ they are at most $CN_M^{\alpha-1}/\lambda\to0$. This is the only place
+$|\Delta\xi^{\rm dim}_m|\le CN_m^{\alpha-2}/\lambda$ and $|\xi_m||\bar\varepsilon_m|\le CN_m^{\alpha-2}/\lambda$.
+Summed up to $M$ they are at most $CN_M^{\alpha-1}/\lambda\to0$. This is the only place
 where $M$ must be finite when $\kappa'\ne0$.
 
 \step{the side conditions and the boundary terms} $\bar\sigma_{m_R}\le C/(\ell K)$,
@@ -168,13 +169,13 @@ $|y_M-\chi_M|\le|\xi_M|\to0$.
 Since $v_{2m+1}=T_mv_{2m-1}$ exactly, $c_{m+1}=(I+\mathcal E_m)c_m$ with
 $\mathcal E_m:=Y(2m+2)^{-1}(T_m-\Pi_m)Y(2m)$ and $\Pi_m:=Y(2m+2)Y(2m)^{-1}$ the model
 propagator over one block. For $2\times2$ matrices $(Y^{-1}x)_1=\det[x,y_+]/\det Y$ and
-$(Y^{-1}x)_2=\det[y_-,x]/\det Y$, and $\det$ is invariant under $D(N)$; hence
+$(Y^{-1}x)_2=\det[y_-,x]/\det Y$, and $\det$ is invariant under $D(N)$. So
 $|(\mathcal E_m)_{ij}|\le|\hat y_{i'}(2m+2)|\,\|\hat\Delta_m\|\,|\hat y_j(2m)|/\omega_0$ with
 $\hat\Delta_m:=D(2m+2)^{-1}(T_m-\Pi_m)D(2m)$ and $i'$ the column other than $i$.
 
 The true step in balanced coordinates is $D(2m+2)^{-1}D(2m)\cdot X_m^{-1}T_1(\mu_m)X_m$ with
 $X_m:=D_m^{-1}D(2m)=\operatorname{diag}(x_m,1/x_m)$, and $x_m=1+O(N_m^{-\delta})$ by
-\Cref{prop:zero}(b); since $T_1-I=O(\mu)$, $X^{-1}T_1X=T_1+O(\mu_mN_m^{-\delta})$. The model
+\Cref{prop:zero}(b). Since $T_1-I=O(\mu)$, $X^{-1}T_1X=T_1+O(\mu_mN_m^{-\delta})$. The model
 step is the propagator of $d\hat z/dN=(\Lambda N^{-\alpha}\Jr-(\kappa'/N)\Sigma_3)\hat z$ over
 $[2m,2m+2]$: its drift part is exactly $D(2m+2)^{-1}D(2m)$, its rotation part is
 $I+(\int_{2m}^{2m+2}\Lambda N^{-\alpha}dN)\Jr+O(\mu_m^2)$, and the two parts commute up to
@@ -184,7 +185,7 @@ $\|\hat\Delta_m\|\le C(\mu_m^2+\mu_mN_m^{-\delta})$.
 By (B4), $\|\mathcal E_m\|\le C(\mu_m^2+\mu_mN_m^{-\delta})\max(1,\tau(2m)^{-|1-2\nu|})$. Where
 $\tau\ge1$ the sum over $m\ge M$ is at most $C(\Lambda^2N_M^{1-2\alpha}+\Lambda N_M^{1-\alpha-\delta})$.
 Where $\tau\le1$, $(\alpha-1)|1-2\nu|=2|\kappa'|$ gives terms
-$C\Lambda^{1-|1-2\nu|}N^{-\alpha-\delta+2|\kappa'|}$ with exponent below $-1-\delta$; their sum
+$C\Lambda^{1-|1-2\nu|}N^{-\alpha-\delta+2|\kappa'|}$ with exponent below $-1-\delta$. Their sum
 from $N_{\rm dec}$ is $CN_{\rm dec}^{-\delta}$ because $\Lambda N_{\rm dec}^{1-\alpha}=\alpha-1$, and the
 $\mu^2$ terms give $CN_{\rm dec}^{-1}$. So $\prod(I+\mathcal E_m)$ converges and
 $|c_\infty-c_M|\le(e^{\epsilon_{\rm far}}-1)|c_M|$. Finally $v_{2m-1}=Y(2m)c_m$, $Y(2m)\to Y(\infty)$
@@ -196,12 +197,12 @@ $\sum|b_k|(\Pt_k^2+\Rt_k^2)\le C\sum k^{\beta-\alpha+2|\kappa'|}<\infty$, which 
 \Cref{thm:count} and the limit-circle property (\Cref{prop:zero}(d)). The near field
 carries the diagonal through $\omega_m$ as in \Cref{lem:nearsums}, at a cost
 $CN_\lambda^{1+\beta-\alpha}+CN_M^{1+\beta-\alpha}$. In the far field the $b$-shears add at most
-$CN_m^{\beta-\alpha}$ to $\|\hat\Delta_m\|$; with the weights of the proof of
+$CN_m^{\beta-\alpha}$ to $\|\hat\Delta_m\|$. With the weights of the proof of
 \Cref{prop:farfield} (where $\tau\le1$ the weight is $\tau^{-|1-2\nu|}\le CN^{2|\kappa'|}\Lambda^{-|1-2\nu|}$ and
 $\Lambda^{|1-2\nu|}\asymp N_{\rm dec}^{2|\kappa'|}$) their sum is at most $C(N_M^{1+\beta-\alpha}+N_{\rm dec}^{1+\beta-\alpha})$,
-which tends to $0$; this uses that the exponent $\beta-\alpha+2|\kappa'|$ of the terms beyond
+which tends to $0$. This uses that the exponent $\beta-\alpha+2|\kappa'|$ of the terms beyond
 $N_{\rm dec}$ is below $-1$. The reflection identity covers $\lambda\to-\infty$. The labelling
-argument of \Cref{cor:dimer} uses $\psi(0)=0$, which fails for $b\neq0$; hence only the
+argument of \Cref{cor:dimer} uses $\psi(0)=0$, which fails for $b\neq0$. So only the
 offsets modulo $\pi$ are claimed.
 \end{proof}
 
@@ -216,7 +217,7 @@ $|\eta_K|\le C\Ai(x_{n_0})/\Bi(x_{n_0})\le Ce^{-c/h}$.
 
 \begin{proof}
 For large $k$ the links increase, and for $k\le n_0+2$,
-$a_k+a_{k+1}\le\lambda\bigl((t_{\rm in}+3h)^\alpha+o(1)\bigr)\le\lambda(2^{-1-\alpha}+o(1))$; the finitely many
+$a_k+a_{k+1}\le\lambda\bigl((t_{\rm in}+3h)^\alpha+o(1)\bigr)\le\lambda(2^{-1-\alpha}+o(1))$. The finitely many
 small $k$ and the diagonal ($|b_k|=o(\lambda)$) are covered for $\lambda$ large. By
 \Cref{lem:hyperbolic}, $p$ is positive and increasing up to $n_0+2$, so
 $r_p:=p_{n_0+1}/p_{n_0}\in[1,C]$. At $n_0$, $x_{n_0}\ge ch^{-2/3}>c_*$, so by (D1)
@@ -257,7 +258,7 @@ $\chi_m\equiv-\Xi(2m)+O(\Gamma)\pmod\pi$, where $\Xi(X):=\int_{X_\lambda}^X\arcc
 By \eqref{eq:zm}, $z_m=D_m^{-1}v_{2m-1}$ is a nonzero real multiple of
 $(p_{2m},-c'_mp_{2m-1})$ with $c'_m=1+O(h)$. Over $[2m-\frac12,2m+\frac12]$,
 $\lambda/2A(x)=\frac{\mu_m}2(1+O(h+|e_{2m+1}|))\le\frac58$, and $\arccos$ is Lipschitz on $[0,\frac58]$, so
-$\Xi_{2m}-\Xi_{2m-1}=\frac\pi2-\frac{\varphi_m}2+O(\Gamma)$; also $g_{2m-1}|x_{2m-1}|^{-1/4}$ and
+$\Xi_{2m}-\Xi_{2m-1}=\frac\pi2-\frac{\varphi_m}2+O(\Gamma)$. Also $g_{2m-1}|x_{2m-1}|^{-1/4}$ and
 $g_{2m}|x_{2m}|^{-1/4}$ differ by a factor $1+O(h)$. By \Cref{lem:O}, with
 $\Theta:=\Xi_{2m}-\frac\pi4$, $z_m$ is a real multiple of $w+O(\Gamma)$, where
 $w:=(\cos\Theta,-\sin(\Theta+\varphi_m/2))$ and $|w|^2\ge1-\sin(\varphi_m/2)=u_m/2\ge\frac12$. In the basis
@@ -282,7 +283,7 @@ Let $m_1$ be a block with $N_{m_1}\ge X_\lambda$ and $u_m\ge1$ for $m\ge m_1$. T
 \end{lemma}
 
 \noindent This is \Cref{prop:adiabatic} with no drift and the sums taken over the elliptic
-region, where $u_m\ge1$; the proof is below.
+region, where $u_m\ge1$. The proof follows.
 
 
 \begin{proof}[Proof of \Cref{lem:tail}]
@@ -290,14 +291,14 @@ Apply \Cref{prop:adiabatic} from $m_1$ to $\infty$ with $\bar\varepsilon_m:=0$ a
 $\bar\sigma_m:=s(\mu_m)-s(\mu_me^{-\bar\ell_m})$, $\bar\ell_m:=\log A(N_{m+1})-\log A(N_m)$. Since
 $u_m\ge1$, all powers of $u_m$ are bounded, $\sin\varphi_m\ge c\mu_m$, and
 $\mu_m\le C(X_\lambda/N_m)^\alpha$. From $|(\log A)^{(j)}|\le Cx^{-j}$ we get $\bar\sigma_m\le C\mu_m/N_m$,
-$|\bar\sigma_{m+1}-\bar\sigma_m|\le C\mu_m/N_m^2$, hence $|\xi_m|\le C/N_m$ and
+$|\bar\sigma_{m+1}-\bar\sigma_m|\le C\mu_m/N_m^2$, and so $|\xi_m|\le C/N_m$ and
 $|\xi_{m+1}-\xi_m|\le C/N_m^2$; and $|\tilde\sigma_m|\le C\mu_mN_m^{-1-\delta''}$,
 $|\varepsilon_m|\le C(N_m^{-2}+N_m^{-1-\delta''})$, $\omega_m\le CN_m^{\beta-\alpha}$. Summed over
 $N_m\ge X_\lambda$ these give $C\Gamma$, the boundary terms $|\xi_{m_1}|$ and $\lim|\xi_M|$ are
 $O(1/X_\lambda)$, and $\chi_M\to\psi$. For the second difference, $\varphi_m$ is the midpoint value
-on $[2m,2m+2]$ of $2\arcsin(\lambda/2a_{2m+1})$; the function $\arcsin(\lambda/2A)$ has second
-derivative $O(x^{-2})$ there, and replacing $a_{2m+1}$ by $A(2m+1)$ costs $O(\mu_m|e_{2m+1}|)$;
-the sums are $O(X_\lambda^{-1}+X_\lambda^{-\delta''})$.
+on $[2m,2m+2]$ of $2\arcsin(\lambda/2a_{2m+1})$. The function $\arcsin(\lambda/2A)$ has second
+derivative $O(x^{-2})$ there, and replacing $a_{2m+1}$ by $A(2m+1)$ costs $O(\mu_m|e_{2m+1}|)$.
+The sums are $O(X_\lambda^{-1}+X_\lambda^{-\delta''})$.
 \end{proof}
 
 \subsection{Langer data}
@@ -322,7 +323,7 @@ $\sinh^2(\arccosh Z)=Z^2-1$. In the analytic case every step preserves analytici
 
 \subsection{The second-order term on the half-line}\label{app:second}
 
-This subsection proves the five steps listed in the plan of the proof of \Cref{thm:second}; the
+This subsection proves the five steps listed in the plan of the proof of \Cref{thm:second}. The
 notation is that of \Cref{sec:halfline}.
 
 \begin{lemma}[The half-line]\label{lem:halfline}
@@ -337,7 +338,7 @@ and $|\vartheta-\frac\pi2|\le Ct^{-\alpha}$.
 \begin{proof}[Proof of \Cref{lem:halfline}]
 On a compact neighbourhood of $[\frac14,T_1]$ this is \Cref{lem:langer} in its analytic form.
 In the sector, $|Z|\le\frac12$ for large $\operatorname{Re}t$, so $\vartheta=\arccos Z$ is analytic with
-$|\vartheta-\frac\pi2|\le C|t|^{-\alpha}$; then $\mathcal A(t):=\int_{t_p}^t\vartheta$ (along a path in the
+$|\vartheta-\frac\pi2|\le C|t|^{-\alpha}$. Then $\mathcal A(t):=\int_{t_p}^t\vartheta$ (along a path in the
 domain) satisfies $\mathcal A=\frac\pi2t+O(1)$, $r=(\frac32\mathcal A)^{2/3}$ is analytic and agrees with
 $-\zeta$ on the real axis, and $g^2=r^{1/2}/(\hat a\sin\vartheta)$ is analytic and nonvanishing.
 \end{proof}
@@ -359,10 +360,10 @@ $\mathcal P=\eta^2\mathcal P_2(t;h)+O(\eta^4)$ and $\mathcal P_2(t;h)=\pp_2(t)+O
 $h$. For $t\ge T_1$ take $|\eta|\le c_1t$ with $c_1$ small. Then $t\pm\eta$ stays in the sector,
 $|\hat a(t\pm\eta/2)|\le C\hat a(t)$, $|g(t\pm\eta)|\le Cg(t)$, $|s_\pm|\le Ct^{-1/3}$, and along the
 segment from $0$ to $s_\pm$ the coefficient of $Y''=(\zeta+\eta s)Y$ is $O(t^{2/3})$, so
-$|X_1|\le C$ and $|X_2|\le Ct^{-1/3}$. Hence $|\mathcal P|\le C\mathcal G$ and $|\mathcal Q|\le C\mathcal Gt^{-1/3}$ on the disc
+$|X_1|\le C$ and $|X_2|\le Ct^{-1/3}$. So $|\mathcal P|\le C\mathcal G$ and $|\mathcal Q|\le C\mathcal Gt^{-1/3}$ on the disc
 $|\eta|\le c_1t$, also for complex $h$. Cauchy's estimate on this disc, with the parity and the
 two identities of \Cref{lem:R}, gives (a), (b) and the Casoratian bound, and Cauchy in $h$
-gives $|\mathcal P_2(t;h)-\pp_2(t)|\le C|h|\mathcal Gt^{-2}$; (d) is Cauchy in $t$ on a disc of radius $c_1t$.
+gives $|\mathcal P_2(t;h)-\pp_2(t)|\le C|h|\mathcal Gt^{-2}$. Part (d) is Cauchy in $t$ on a disc of radius $c_1t$.
 The rough part adds, by \eqref{eq:Wlemma} and $|e_k|\le C_eh^3t^{-3}$, at most
 $Ch^3t^{-3}\mathcal G$ to $\pp_n$, $Ch^{10/3}t^{-10/3}\mathcal G$ to $\qq_n$ and $Ch^3t^{-3}$ to $\omega_n$.
 \end{proof}
@@ -378,12 +379,12 @@ $V\le C_Vh$; $c(n)\to c(\infty)$ with $|c_1(\infty)-1|,|c_2(\infty)|\le e^{2V}-1
 \begin{proof}
 On the compact part, $\sum v_n\le Ch$ by \Cref{lem:V}. For $t\ge T_1$, (A3) gives
 $\mathsf M^2\le\mathsf m_0h^{1/3}r^{-1/2}$, the identity $\hat ag^2r^{-1/2}=1/\sin\vartheta\le2$ holds, and
-$\mathsf k\le\mathsf k_0(1+|x|)^{1/2}\le Ch^{-1/3}r^{1/2}$; with \Cref{lem:decay} this gives
+$\mathsf k\le\mathsf k_0(1+|x|)^{1/2}\le Ch^{-1/3}r^{1/2}$. With \Cref{lem:decay} this gives
 $v_n\le C(h^2t^{-2}+h^3t^{-3})$, whose sum over sites spaced by $h$ is $O(h)$. Steps 1--4 of
-the proof of \Cref{thm:olver} are a forward induction that never uses a right endpoint;
-since $x_n$ is strictly decreasing on the half-line and $W_n\ne0$, they give
-$\Lambda(n)\le e^{2V}$ and summable increments, hence the convergence and the bounds. For the
-last claim write $c(n-1)=(1,0)+\delta c(n-1)$; then
+the proof of \Cref{thm:olver} are a forward induction that never uses a right endpoint.
+Since $x_n$ is strictly decreasing on the half-line and $W_n\ne0$, they give
+$\Lambda(n)\le e^{2V}$ and summable increments, and so the convergence and the bounds. For the
+last claim write $c(n-1)=(1,0)+\delta c(n-1)$. Then
 $c_2(n)-c_2(n-1)=-\psi_A(n)(\mathcal L\psi_A)(n)/W_n-\psi_A(n)\sigma_\delta(n)/W_n$, where $\sigma_\delta$ is the
 residual of $\delta c_1\Ai+\delta c_2\Bi$, bounded by
 $(|\pp_n|+\mathsf k_n|\qq_n|)\mathsf E_n^{-1}\mathsf M_n(e^{2V}-1)$ by the second step of that proof. With
@@ -403,7 +404,7 @@ $(\cos(\tilde\Phi-\delta_C),\sin(\tilde\Phi-\delta_C))$, where $\delta_C:=\arg(C
 
 \begin{proof}
 With DLMF 9.8.3, $\Ai(-X)=\mathsf M_D(X)\cos\theta_D(X)$ and $\Bi(-X)=\mathsf M_D(X)\sin\theta_D(X)$, where
-$\theta_D=\frac\pi4-\xi(1+O(X^{-3}))$, $\xi=\frac23X^{3/2}$ (DLMF 9.8.20--9.8.22). Hence
+$\theta_D=\frac\pi4-\xi(1+O(X^{-3}))$, $\xi=\frac23X^{3/2}$ (DLMF 9.8.20--9.8.22). This gives
 $u(n)=g_n\mathsf M_D(|x_n|)|C|\bigl(\cos(\xi_n-\frac\pi4+\delta_C)+o(1)\bigr)$. As in \Cref{lem:O},
 $\xi_n=\int_{y_\lambda}^{n+1/2}\arccos(\lambda/2\tilde a)$, and writing $\arccos=\frac\pi2-\arcsin$ gives
 $\xi_n-\frac\pi4=\frac{n\pi}2-\tilde\Phi+o(1)$. So $u_{2m}=(-1)^mg\mathsf M_D|C|(\cos(\tilde\Phi-\delta_C)+o(1))$
@@ -428,8 +429,8 @@ $|F|\le C\langle t\rangle^{-5/3}$, $|F'|\le C\langle t\rangle^{-8/3}$ and $F$ is
 
 \step{near the turning point} Fix $L\ge1$. Sites with $|t_n-t_p|\le h^{2/3}L$ number at most
 $CLh^{-1/3}$ and have $|\Ai|\le1$, so they contribute $O(Lh^{1/3})$ to
-$\pi h^{2/3}\sum F\Ai^2$; on the hyperbolic side $\Ai(x)^2\le e^{-\frac43x^{3/2}}$ and the
-contribution is $O(h^{1/3})$; the matching piece of $\frac12\int_{t_p}F r^{-1/2}$ is
+$\pi h^{2/3}\sum F\Ai^2$. On the hyperbolic side $\Ai(x)^2\le e^{-\frac43x^{3/2}}$ and the
+contribution is $O(h^{1/3})$. The matching piece of $\frac12\int_{t_p}F r^{-1/2}$ is
 $O((h^{2/3}L)^{1/2})$.
 
 \step{the oscillatory region} For $t_n>t_p+h^{2/3}L$, $X_n:=|x_n|\ge cL$ and
@@ -439,7 +440,7 @@ error term sums to $O(h^{1/3}/L)$. The mean term is a Riemann sum of a function 
 $|\phi|\le C(t-t_p)^{-1/2}$ and $|\phi'|\le C(t-t_p)^{-3/2}$ near $t_p$ and $|\phi'|\le C\langle t\rangle^{-3}$
 far out, so it equals $\int_{t_p+h^{2/3}L}^\infty\phi+O(h^{2/3}L^{-1/2})$. For the oscillating
 term let $\varphi_n:=\xi_{n+1}-\xi_n\in(0,\frac\pi2]$, which satisfies
-$\varphi_n\ge c\min(1,(t_n-t_p)^{1/2})$; summation by parts with
+$\varphi_n\ge c\min(1,(t_n-t_p)^{1/2})$. Summation by parts with
 $e^{2i\xi_n}=(e^{2i\xi_{n+1}}-e^{2i\xi_n})/(e^{2i\varphi_n}-1)$ bounds it by $O(h^{1/3}/L)$.
 
 \step{the limit} Fixing $L$, $\pi h^{2/3}\sum F\Ai^2=\frac12\int_{t_p}^\infty Fr^{-1/2}dt+O(h^{1/3})$.
@@ -457,7 +458,8 @@ $X_2=X_{20}+\eta X_{21}+O(\eta^2)$ with
 \[
   X_{20}(s)=\frac{\sinh ks}{k},\qquad X_{21}(s)=\frac{s^2\cosh ks}{4k^2}-\frac{s\sinh ks}{4k^3},
 \]
-the solution of $Y''-k^2Y=sX_{20}$ with zero data; $X_{20}$ is odd and $X_{21}$ is even in $s$. With
+where $X_{21}$ is the solution of $Y''-k^2Y=sX_{20}$ with zero data. Here $X_{20}$ is odd and
+$X_{21}$ is even in $s$. With
 $s_\pm(\eta)=\pm\zeta'+\eta\zeta''/2+O(\eta^2)$,
 \[
   \mathcal Q(t,\eta)=\hat a(t+\tfrac\eta2)g(t+\eta)X_2(s_+(\eta);\eta)+\hat a(t-\tfrac\eta2)g(t-\eta)X_2(s_-(\eta);\eta).
@@ -505,5 +507,5 @@ the terms with $Z^{(3)}$ cancel and
   g\,\pp_2\,r^{-1/2}=\mathcal D-\frac5{16}\,\vartheta\,r^{-3},\qquad
   \mathcal D=-\frac{Z'^2(S^4+17S^2-15)-Z''Z(S^4+6S^2)}{12\,S^5Z},\quad S=\sin\vartheta,
 \]
-which is the formula of \Cref{prop:K2}. The expansion is long but mechanical; it was carried out and
+which is the formula of \Cref{prop:K2}. The expansion is long but mechanical. It was carried out and
 checked in exact arithmetic (\Cref{app:repro}).
